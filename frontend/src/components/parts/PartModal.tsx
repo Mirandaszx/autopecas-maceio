@@ -1,4 +1,4 @@
-import { WorkshopDialog } from '../common/WorkshopDialog';
+import { Dialog } from '../ui/Dialog';
 import React, { useState, useEffect } from 'react';
 import { useWorkshop } from '../../context/WorkshopContext';
 import type { PartCategory, VehicleCompatibility } from '../../types';
@@ -144,7 +144,7 @@ export const PartModal: React.FC = () => {
   };
 
   return (
-    <WorkshopDialog title="Cadastro de peça" onDismiss={() => setIsPartModalOpen(false)}>
+    <Dialog title="Cadastro de peça" onClose={() => setIsPartModalOpen(false)}>{close => (<>
       <div className="relative w-full max-w-3xl bg-slate-900 border border-slate-700 rounded-3xl shadow-2xl my-8 overflow-hidden">
         {/* Header do Modal */}
         <div className="flex items-center justify-between p-6 border-b border-slate-800 bg-slate-900/90">
@@ -163,7 +163,7 @@ export const PartModal: React.FC = () => {
           </div>
           <button
             aria-label="Fechar janela"
-                onClick={() => setIsPartModalOpen(false)}
+                onClick={() => void close()}
             className="p-2 text-slate-400 hover:text-white rounded-xl hover:bg-slate-800 transition-colors"
           >
             <X className="w-5 h-5" />
@@ -463,7 +463,7 @@ export const PartModal: React.FC = () => {
           <div className="pt-4 border-t border-slate-800 flex items-center justify-end gap-3">
             <button
               type="button"
-              onClick={() => setIsPartModalOpen(false)}
+              onClick={() => void close()}
               className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition-colors"
             >
               Cancelar
@@ -477,6 +477,6 @@ export const PartModal: React.FC = () => {
           </div>
         </form>
       </div>
-    </WorkshopDialog>
+    </>)}</Dialog>
   );
 };

@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { ConfirmDialog } from '../ui/ConfirmDialog';
 import { useWorkshop } from '../../context/WorkshopContext';
 import type { Part } from '../../types';
 import {
@@ -144,11 +145,7 @@ export const PartsView: React.FC = () => {
     setIsMovementModalOpen(true);
   };
 
-  const handleDelete = (part: Part) => {
-    if (window.confirm(`Tem certeza que deseja remover a peça "${part.name}" (${part.code}) do estoque?`)) {
-      deletePart(part.id);
-    }
-  };
+  const [partToRemove, setPartToRemove] = useState<Part | null>(null);
 
   return (
     <div className="space-y-6">
@@ -462,9 +459,10 @@ export const PartsView: React.FC = () => {
                           <Edit2 className="w-4 h-4" />
                         </button>
                         <button
-                          onClick={() => handleDelete(part)}
+                          onClick={() => setPartToRemove(part)}
                           className="p-1.5 text-rose-400 hover:text-rose-300 rounded-lg hover:bg-rose-500/10 transition-colors"
                           title="Excluir peça"
+                          aria-label={`Remover ${part.name}`}
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -544,6 +542,10 @@ export const PartsView: React.FC = () => {
       )}
 
       {/* Modal de Detalhes da Peça */}
+      {partToRemove && <ConfirmDialog title="Remover peça?" confirmLabel="Remover"
+        onConfirm={() => deletePart(partToRemove.id)} onClose={() => setPartToRemove(null)}>
+        <strong className="text-ink">{partToRemove.name}</strong> ({partToRemove.code}) sai do catálogo. O histórico de movimentações é mantido.
+      </ConfirmDialog>}
       <PartDetailModal
         part={detailedPart}
         onClose={() => setDetailedPart(null)}

@@ -2,10 +2,12 @@ import { useState } from 'react';
 import { Search, Wrench, RotateCcw, Plus } from 'lucide-react';
 import { useWorkshop } from '../../context/WorkshopContext';
 import { ThemeSwitch } from '../ui/ThemeSwitch';
+import { ConfirmDialog } from '../ui/ConfirmDialog';
 
 export function Navbar() {
   const { setActiveTab, setSearchTerm, setSelectedShelfFilter, setSelectedPartForEdit, setIsPartModalOpen, resetToDefaults } = useWorkshop();
   const [query, setQuery] = useState('');
+  const [confirmingReset, setConfirmingReset] = useState(false);
 
   return (
     <header className="workbar">
@@ -29,10 +31,12 @@ export function Navbar() {
         <button className="tool-button add-part" aria-label="Nova peça" title="Nova peça" onClick={() => { setSelectedPartForEdit(null); setIsPartModalOpen(true); }}>
           <Plus size={17} /><span>Nova peça</span>
         </button>
-        <button className="tool-button" aria-label="Restaurar dados de demonstração" title="Restaurar dados de demonstração" onClick={() => {
-          if (window.confirm('Restaurar os dados de demonstração? As alterações salvas neste navegador serão substituídas.')) resetToDefaults();
-        }}><RotateCcw size={16} /></button>
+        <button className="tool-button" aria-label="Restaurar dados de demonstração" title="Restaurar dados de demonstração" onClick={() => setConfirmingReset(true)}><RotateCcw size={16} /></button>
       </div>
+      {confirmingReset && <ConfirmDialog title="Restaurar dados de demonstração?" confirmLabel="Restaurar"
+        onConfirm={resetToDefaults} onClose={() => setConfirmingReset(false)}>
+        As peças, ordens, movimentações e fornecedores salvos neste navegador serão substituídos pelos dados iniciais.
+      </ConfirmDialog>}
     </header>
   );
 }

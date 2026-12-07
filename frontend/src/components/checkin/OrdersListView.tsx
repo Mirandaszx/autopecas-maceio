@@ -1,6 +1,6 @@
 import { OrderStatusBadge } from './OrderStatusBadge';
 import { serviceOptions, symptomOptions } from './checkInOptions';
-import { WorkshopDialog } from '../common/WorkshopDialog';
+import { Dialog } from '../ui/Dialog';
 import React, { useState } from 'react';
 import { useWorkshop } from '../../context/WorkshopContext';
 import type { ServiceOrderStatus } from '../../types';
@@ -184,7 +184,7 @@ export const OrdersListView: React.FC = () => {
 
       {/* Modal Ficha Impressa do Cliente / Pre-Service Sheet */}
       {viewingOrder && (
-        <WorkshopDialog title="Ficha de atendimento" onDismiss={() => setViewingOrder(null)}>
+        <Dialog title="Ficha de atendimento" onClose={() => setViewingOrder(null)}>{close => (<>
           <div className="relative w-full max-w-3xl bg-slate-900 border border-slate-700 rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
             {/* Header */}
             <div className="p-6 border-b border-slate-800 flex items-center justify-between bg-slate-900/95">
@@ -207,7 +207,7 @@ export const OrdersListView: React.FC = () => {
                 </button>
                 <button
                   aria-label="Fechar janela"
-                onClick={() => setViewingOrder(null)}
+                onClick={() => void close()}
                   className="p-2 text-slate-400 hover:text-white rounded-xl hover:bg-slate-800 transition-colors"
                 >
                   <X className="w-5 h-5" />
@@ -346,7 +346,7 @@ export const OrdersListView: React.FC = () => {
               </div>
             </div>
           </div>
-        </WorkshopDialog>
+        </>)}</Dialog>
       )}
     </div>
   );

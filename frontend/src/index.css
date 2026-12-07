@@ -117,22 +117,22 @@ button:disabled { cursor: not-allowed; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 
-.work-dialog { position: fixed; inset: 0; margin: auto; background: transparent; border: 0; padding: 0; width: max-content; max-width: calc(100% - 24px); max-height: calc(100dvh - 28px); overscroll-behavior: contain; color: var(--ink); border-radius: 16px; }
-.work-dialog::backdrop { background: var(--app-backdrop); }
-.work-dialog > div { margin: 0; width: calc(100vw - 24px); }
-body:has(.work-dialog[open]) { overflow: hidden; }
+.app-dialog { position: fixed; inset: 0; margin: auto; background: transparent; border: 0; padding: 0; width: max-content; max-width: calc(100% - 24px); max-height: calc(100dvh - 28px); overscroll-behavior: contain; color: var(--ink); border-radius: 16px; }
+.app-dialog::backdrop { background: var(--app-backdrop); }
+.app-dialog > div { margin: 0; width: calc(100vw - 24px); }
+body:has(.app-dialog[open]) { overflow: hidden; }
 .form-section-title { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 600; }
 .form-section-title svg { flex: none; color: var(--accent); }
 .order-checklist h3 { font-weight: 600; margin-top: 12px; }.order-checklist p { font-size: 14px; color: var(--muted); }
 .workmain :where(input[type=checkbox]) { accent-color: var(--accent); }
 @media print {
-  body:has(.work-dialog[open]) { overflow: visible; }
-  body:has(.work-dialog[open]) * { visibility: hidden; }
-  .work-dialog[open], .work-dialog[open] * { visibility: visible !important; color: #171717 !important; background: white !important; border-color: #ddd !important; }
-  .work-dialog[open] { position: absolute; inset: 0 auto auto 0; width: 100%; max-width: none; }
-  .work-dialog[open], .work-dialog[open] > div, .work-dialog[open] .overflow-y-auto { display: block; max-height: none; overflow: visible; }
-  .work-dialog[open] > div { width: 100%; max-width: none; }
-  .work-dialog[open] button, .work-dialog[open] select { display: none; }
+  body:has(.app-dialog[open]) { overflow: visible; }
+  body:has(.app-dialog[open]) * { visibility: hidden; }
+  .app-dialog[open], .app-dialog[open] * { visibility: visible !important; color: #171717 !important; background: white !important; border-color: #ddd !important; }
+  .app-dialog[open] { position: absolute; inset: 0 auto auto 0; width: 100%; max-width: none; }
+  .app-dialog[open], .app-dialog[open] > div, .app-dialog[open] .overflow-y-auto { display: block; max-height: none; overflow: visible; }
+  .app-dialog[open] > div { width: 100%; max-width: none; }
+  .app-dialog[open] button, .app-dialog[open] select { display: none; }
 }
 
 .extension-intro { padding: 8px 0 24px; border-bottom: 1px solid var(--rule); }

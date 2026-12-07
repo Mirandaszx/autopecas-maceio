@@ -96,3 +96,18 @@
 .appearance-switch:is([data-dragging=true], [data-keyboard=true]) .appearance-switch-thumb { transition: none; }
 @media (prefers-reduced-motion: reduce) { .appearance-switch-thumb { transition: none; } }
 @media (forced-colors: active) { .appearance-switch { border-color: ButtonText; } .appearance-switch-thumb { background: Highlight; } .appearance-switch-icon[data-active=true] { color: HighlightText; } }
+
+/* Diálogos: cartão padrão e movimento (RepHouse, interno/workspace.css) */
+.app-dialog-card { background: var(--app-surface); color: var(--app-text); border: 1px solid var(--app-border); border-radius: 16px; box-shadow: 0 24px 48px rgb(0 0 0 / .28); }
+@media (prefers-reduced-motion: no-preference) {
+  .app-root .app-dialog[open] { opacity: 1; transform: translateY(0); transition: opacity 180ms cubic-bezier(.23,1,.32,1), transform 180ms cubic-bezier(.23,1,.32,1); }
+  .app-root .app-dialog[open]::backdrop { opacity: 1; transition: opacity 180ms cubic-bezier(.23,1,.32,1); }
+  .app-root .app-dialog[open][data-motion-state='closing'] { opacity: 0; transform: translateY(4px); transition-duration: 140ms; }
+  .app-root .app-dialog[open][data-motion-state='closing']::backdrop { opacity: 0; transition-duration: 140ms; }
+  .app-root .app-dialog[data-motion-instant='true'], .app-root .app-dialog[data-motion-instant='true']::backdrop { transition: none; }
+  .app-root[data-input='keyboard'] .app-dialog, .app-root[data-input='keyboard'] .app-dialog::backdrop { transition: none; }
+  @starting-style {
+    .app-root .app-dialog[open] { opacity: 0; transform: translateY(4px); }
+    .app-root .app-dialog[open]::backdrop { opacity: 0; }
+  }
+}

@@ -1,4 +1,4 @@
-import { WorkshopDialog } from '../common/WorkshopDialog';
+import { Dialog } from '../ui/Dialog';
 import React from 'react';
 import type { Part } from '../../types';
 import { X, MapPin, Car, Edit3, ArrowRightLeft } from 'lucide-react';
@@ -23,7 +23,7 @@ export const PartDetailModal: React.FC<PartDetailModalProps> = ({
   const isLowStock = part.currentStock <= part.minStock;
 
   return (
-    <WorkshopDialog title="Detalhes da peça" onDismiss={onClose}>
+    <Dialog title="Detalhes da peça" onClose={onClose}>{close => (<>
       <div className="relative w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-3xl shadow-2xl overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-slate-800 bg-slate-900/90">
@@ -45,7 +45,7 @@ export const PartDetailModal: React.FC<PartDetailModalProps> = ({
           </div>
           <button
             aria-label="Fechar janela"
-                onClick={onClose}
+                onClick={() => void close()}
             className="p-2 text-slate-400 hover:text-white rounded-xl hover:bg-slate-800 transition-colors"
           >
             <X className="w-5 h-5" />
@@ -178,6 +178,6 @@ export const PartDetailModal: React.FC<PartDetailModalProps> = ({
           </div>
         </div>
       </div>
-    </WorkshopDialog>
+    </>)}</Dialog>
   );
 };

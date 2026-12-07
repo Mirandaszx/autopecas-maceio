@@ -1,10 +1,13 @@
-import { WorkshopDialog } from '../common/WorkshopDialog';
+import { Dialog } from '../ui/Dialog';
+import { ConfirmDialog } from '../ui/ConfirmDialog';
 import React, { useState } from 'react';
 import { useWorkshop } from '../../context/WorkshopContext';
+import type { Supplier } from '../../types';
 import { Truck, Phone, Mail, MapPin, Clock, Plus, Trash2, X, Building } from 'lucide-react';
 
 export const SuppliersView: React.FC = () => {
   const { suppliers, addSupplier, deleteSupplier } = useWorkshop();
+  const [supplierToRemove, setSupplierToRemove] = useState<Supplier | null>(null);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [name, setName] = useState('');
@@ -85,11 +88,8 @@ export const SuppliersView: React.FC = () => {
                 </div>
 
                 <button
-                  onClick={() => {
-                    if (window.confirm(`Remover fornecedor "${sup.name}"?`)) {
-                      deleteSupplier(sup.id);
-                    }
-                  }}
+                  onClick={() => setSupplierToRemove(sup)}
+                  aria-label={`Remover ${sup.name}`}
                   className="p-1.5 text-slate-500 hover:text-rose-400 transition-colors"
                   title="Remover fornecedor"
                 >
@@ -141,7 +141,7 @@ export const SuppliersView: React.FC = () => {
 
       {/* Modal de Cadastro de Fornecedor */}
       {isModalOpen && (
-        <WorkshopDialog title="Novo fornecedor" onDismiss={() => setIsModalOpen(false)}>
+        <Dialog title="Novo fornecedor" onClose={() => setIsModalOpen(false)}>{close => (<>
           <div className="relative w-full max-w-md bg-slate-900 border border-slate-700 rounded-3xl shadow-2xl overflow-hidden">
             <div className="flex items-center justify-between p-5 border-b border-slate-800">
               <h2 className="text-base font-bold text-white flex items-center gap-2">
@@ -150,7 +150,7 @@ export const SuppliersView: React.FC = () => {
               </h2>
               <button
                 aria-label="Fechar janela"
-                onClick={() => setIsModalOpen(false)}
+                onClick={() => void close()}
                 className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800"
               >
                 <X className="w-5 h-5" />
@@ -251,7 +251,7 @@ export const SuppliersView: React.FC = () => {
               <div className="pt-3 border-t border-slate-800 flex justify-end gap-2">
                 <button
                   type="button"
-                  onClick={() => setIsModalOpen(false)}
+                  onClick={() => void close()}
                   className="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold"
                 >
                   Cancelar
@@ -265,8 +265,13 @@ export const SuppliersView: React.FC = () => {
               </div>
             </form>
           </div>
-        </WorkshopDialog>
+        </>)}</Dialog>
       )}
+
+      {supplierToRemove && <ConfirmDialog title="Remover fornecedor?" confirmLabel="Remover"
+        onConfirm={() => deleteSupplier(supplierToRemove.id)} onClose={() => setSupplierToRemove(null)}>
+        <strong className="text-ink">{supplierToRemove.name}</strong> sai da lista de fornecedores da oficina.
+      </ConfirmDialog>}
     </div>
   );
 };

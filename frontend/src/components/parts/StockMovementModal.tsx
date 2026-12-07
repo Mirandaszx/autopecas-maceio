@@ -1,4 +1,4 @@
-import { WorkshopDialog } from '../common/WorkshopDialog';
+import { Dialog } from '../ui/Dialog';
 import React, { useState } from 'react';
 import { useWorkshop } from '../../context/WorkshopContext';
 import type { MovementType } from '../../types';
@@ -52,7 +52,7 @@ export const StockMovementModal: React.FC = () => {
   };
 
   return (
-    <WorkshopDialog title="Movimentação de estoque" onDismiss={() => setIsMovementModalOpen(false)}>
+    <Dialog title="Movimentação de estoque" onClose={() => setIsMovementModalOpen(false)}>{close => (<>
       <div className="relative w-full max-w-md bg-slate-900 border border-slate-700 rounded-3xl shadow-2xl overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between p-5 border-b border-slate-800 bg-slate-900/90">
@@ -62,7 +62,7 @@ export const StockMovementModal: React.FC = () => {
           </div>
           <button
             aria-label="Fechar janela"
-                onClick={() => setIsMovementModalOpen(false)}
+                onClick={() => void close()}
             className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
           >
             <X className="w-5 h-5" />
@@ -188,7 +188,7 @@ export const StockMovementModal: React.FC = () => {
           <div className="pt-3 border-t border-slate-800 flex items-center justify-end gap-2.5">
             <button
               type="button"
-              onClick={() => setIsMovementModalOpen(false)}
+              onClick={() => void close()}
               className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold"
             >
               Cancelar
@@ -208,6 +208,6 @@ export const StockMovementModal: React.FC = () => {
           </div>
         </form>
       </div>
-    </WorkshopDialog>
+    </>)}</Dialog>
   );
 };
