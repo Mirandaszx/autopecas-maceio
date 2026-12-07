@@ -55,8 +55,8 @@ npm start          # API em http://localhost:3001 (o Vite repassa /api para ela)
 - O banco fica em `backend/dados/autopecas.db` e pode ser aberto no DBeaver ou no DB Browser for SQLite.
 - No rodapé do menu aparece onde os dados estão: **Salvo no servidor** (banco) ou **Salvo só neste navegador** (API desligada; ligue o backend e recarregue a página).
 - Na primeira vez, os dados que já estavam no navegador são copiados para o banco.
-- Para usar nos tablets da oficina, na mesma rede: `npm run dev -- --host` no frontend e abra o endereço de rede que o Vite mostrar.
-- Variáveis opcionais: `PORTA` (padrão 3001) e `BANCO_ARQUIVO` no backend; `API_PORTA` no frontend.
+- A API não tem login, então por padrão só o próprio computador acessa o banco. Para usar nos tablets da oficina: `npm run dev -- --host` no frontend e abra o endereço de rede que o Vite mostrar. Com isso, **qualquer aparelho no mesmo Wi-Fi pode ler e alterar os dados**: use só na rede da oficina, nunca em Wi-Fi público.
+- Variáveis opcionais: `PORTA` (padrão 3001), `HOST` (padrão `127.0.0.1`; `0.0.0.0` abre a API direto para a rede) e `BANCO_ARQUIVO` no backend; `API_PORTA` no frontend.
 
 ### Testes
 

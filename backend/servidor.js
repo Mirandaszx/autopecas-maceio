@@ -68,11 +68,14 @@ function lerCorpo(req) {
 }
 
 // Execução direta: `npm start` (porta 3001, banco em dados/autopecas.db).
+// A API não tem login: por padrão só o próprio computador a acessa. Os tablets chegam a ela pelo Vite
+// (`npm run dev -- --host`), que repassa /api. HOST=0.0.0.0 abre a API direto para a rede, se for preciso.
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const aqui = dirname(fileURLToPath(import.meta.url))
   const porta = Number(process.env.PORTA ?? 3001)
+  const host = process.env.HOST ?? '127.0.0.1'
   const arquivoBanco = process.env.BANCO_ARQUIVO ?? join(aqui, 'dados', 'autopecas.db')
-  criarServidor({ arquivoBanco }).listen(porta, () => {
-    console.log(`API do AutoPeças em http://localhost:${porta} — banco: ${arquivoBanco}`)
+  criarServidor({ arquivoBanco }).listen(porta, host, () => {
+    console.log(`API do AutoPeças em http://${host}:${porta} — banco: ${arquivoBanco}`)
   })
 }
