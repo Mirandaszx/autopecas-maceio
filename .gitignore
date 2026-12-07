@@ -6,5 +6,27 @@
 .env.*
 !.env.example
 
+# Banco SQLite local: dados de clientes, nunca no git (inclui cópias como .bak)
+backend/dados/
+
 # Local fixture generator for the separate atendimentos database
 /seed_fake_data.py
+
+# Dependências, build e logs
+node_modules/
+dist/
+coverage/
+*.log
+
+# Ferramentas locais (rascunhos de planos, extensões do editor, configurações pessoais)
+.superpowers/
+.github/modernize/
+.claude/settings.local.json
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+desktop.ini
