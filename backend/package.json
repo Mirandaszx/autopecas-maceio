@@ -1,0 +1,12 @@
+{
+  "name": "autopecas-backend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "API mínima com SQLite para o AutoPeças Maceió",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning servidor.js",
+    "test": "node --disable-warning=ExperimentalWarning --test \"testes/**/*.test.js\""
+  }
+}
