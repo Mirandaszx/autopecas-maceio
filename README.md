@@ -7,7 +7,7 @@ Este projeto foi concebido para resolver os gargalos operacionais de oficinas me
 ---
 
 ## 👥 Equipe Discente do Projeto
-- **Matheus**: Visão estratégica, coordenação e apresentação.
+- **Mateus**: Visão estratégica, coordenação e apresentação.
 - **Erick**: Diagnóstico de gargalos e especificação da solução digital.
 - **Gabriel**: Análise de mercado local, informalidade e fatores climáticos (maresia em Maceió).
 - **João**: Metodologia de extensão (Mapeamento, Desenvolvimento, Implantação e Treinamento).
