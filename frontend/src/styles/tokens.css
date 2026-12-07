@@ -1,0 +1,98 @@
+/*
+ * Tokens semânticos do AutoPeças (laranja + grafite), em claro e escuro.
+ * Estrutura portada do RepHouse (interno/workspace.css); valores próprios.
+ * Componentes usam as classes Tailwind expostas abaixo (bg-surface, text-ink...)
+ * ou as variáveis --app-* diretamente. Nunca cores fixas.
+ */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --app-canvas: #131617;
+  --app-surface: #1b1f20;
+  --app-raised: #282d2e;
+  --app-nav: #191d1e;
+  --app-text: #f5f4ef;
+  --app-muted: #afb7b6;
+  --app-border: #343a3b;
+  --app-control-border: #6b7475;
+  --app-accent: #ffae60;
+  --app-accent-hover: #ffc184;
+  --app-on-accent: #221c14;
+  --app-accent-text: #ffae60;
+  --app-accent-soft: #3c3026;
+  --app-focus: #ffae60;
+  --app-backdrop: rgb(8 10 10 / .78);
+  --app-success: #9fdec0;
+  --app-success-soft: #263d32;
+  --app-warning: #f7cd8a;
+  --app-warning-soft: #433623;
+  --app-danger: #f4a3a3;
+  --app-danger-soft: #4a2626;
+  --app-danger-strong: #c2413b;
+  --app-info: #bad9f1;
+  --app-info-soft: #303b42;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --app-canvas: #f6f5f1;
+  --app-surface: #ffffff;
+  --app-raised: #eeece6;
+  --app-nav: #fbfaf7;
+  --app-text: #1d2122;
+  --app-muted: #5c6566;
+  --app-border: #dcdad3;
+  --app-control-border: #8a9293;
+  --app-accent: #ffae60;
+  --app-accent-hover: #ff9d40;
+  --app-on-accent: #221c14;
+  --app-accent-text: #a34a05;
+  --app-accent-soft: #fdeedd;
+  --app-focus: #a34a05;
+  --app-backdrop: rgb(29 33 34 / .45);
+  --app-success: #17663f;
+  --app-success-soft: #e3f3ea;
+  --app-warning: #7d4405;
+  --app-warning-soft: #fbefd9;
+  --app-danger: #a8322d;
+  --app-danger-soft: #fbe5e3;
+  --app-danger-strong: #a8322d;
+  --app-info: #1f5f8f;
+  --app-info-soft: #e2eef8;
+}
+
+@theme inline {
+  --color-canvas: var(--app-canvas);
+  --color-surface: var(--app-surface);
+  --color-raised: var(--app-raised);
+  --color-nav: var(--app-nav);
+  --color-ink: var(--app-text);
+  --color-muted: var(--app-muted);
+  --color-line: var(--app-border);
+  --color-control: var(--app-control-border);
+  --color-accent: var(--app-accent);
+  --color-accent-hover: var(--app-accent-hover);
+  --color-on-accent: var(--app-on-accent);
+  --color-accent-ink: var(--app-accent-text);
+  --color-accent-soft: var(--app-accent-soft);
+  --color-success: var(--app-success);
+  --color-success-soft: var(--app-success-soft);
+  --color-warning: var(--app-warning);
+  --color-warning-soft: var(--app-warning-soft);
+  --color-danger: var(--app-danger);
+  --color-danger-soft: var(--app-danger-soft);
+  --color-danger-strong: var(--app-danger-strong);
+  --color-info: var(--app-info);
+  --color-info-soft: var(--app-info-soft);
+}
+
+/* Switch de aparência (RepHouse, aparencia/appearance.css) */
+.appearance-switch { position: relative; display: inline-flex; align-items: center; width: 104px; height: 44px; padding: 4px; flex: none; border: 1px solid var(--app-control-border); border-radius: 999px; background: var(--app-raised); color: var(--app-muted); cursor: pointer; touch-action: pan-y; user-select: none; -webkit-tap-highlight-color: transparent; }
+.appearance-switch-thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 2); border-radius: inherit; background: var(--app-surface); box-shadow: 0 1px 2px rgb(0 0 0 / .18); transition: transform 220ms cubic-bezier(.23, 1, .32, 1); pointer-events: none; }
+.appearance-switch-icon { position: relative; display: flex; align-items: center; justify-content: center; width: 50%; height: 100%; pointer-events: none; }
+.appearance-switch-icon[data-active=true] { color: var(--app-text); }
+.appearance-switch[data-dark=true] .appearance-switch-icon[data-active=true] svg { fill: currentColor; }
+.appearance-switch[data-dragging=true] { cursor: grabbing; }
+.appearance-switch:is([data-dragging=true], [data-keyboard=true]) .appearance-switch-thumb { transition: none; }
+@media (prefers-reduced-motion: reduce) { .appearance-switch-thumb { transition: none; } }
+@media (forced-colors: active) { .appearance-switch { border-color: ButtonText; } .appearance-switch-thumb { background: Highlight; } .appearance-switch-icon[data-active=true] { color: HighlightText; } }

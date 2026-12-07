@@ -1,4 +1,5 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
+import { useInputModality } from './lib/inputModality';
 import { WorkshopProvider, useWorkshop } from './context/WorkshopContext';
 import { Navbar } from './components/layout/Navbar';
 import { Sidebar } from './components/layout/Sidebar';
@@ -36,9 +37,11 @@ function MovementDialog() {
 }
 
 export function App() {
+  const root = useRef<HTMLDivElement>(null);
+  useInputModality(root);
   return (
     <WorkshopProvider>
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-orange-500 selection:text-slate-950">
+      <div ref={root} className="app-root min-h-screen bg-canvas text-ink flex flex-col font-sans">
         {/* Barra Superior */}
         <Navbar />
 

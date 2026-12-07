@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Search, Wrench, RotateCcw, Plus } from 'lucide-react';
 import { useWorkshop } from '../../context/WorkshopContext';
+import { ThemeSwitch } from '../ui/ThemeSwitch';
 
 export function Navbar() {
   const { setActiveTab, setSearchTerm, setSelectedShelfFilter, setSelectedPartForEdit, setIsPartModalOpen, resetToDefaults } = useWorkshop();
@@ -24,6 +25,7 @@ export function Navbar() {
         <button type="submit" aria-label="Pesquisar no catálogo">Buscar</button>
       </form>
       <div className="toolbar-actions">
+        <ThemeSwitch />
         <button className="tool-button add-part" aria-label="Nova peça" title="Nova peça" onClick={() => { setSelectedPartForEdit(null); setIsPartModalOpen(true); }}>
           <Plus size={17} /><span>Nova peça</span>
         </button>

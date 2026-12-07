@@ -71,26 +71,27 @@ const STORAGE_KEYS = {
   SUPPLIERS: 'oficina_gestao_suppliers_v1'
 };
 
+// Armazenamento bloqueado (modo privado, cota cheia) não pode derrubar o app: segue em memória.
+function readStored<T>(key: string, fallback: T): T {
+  try {
+    const saved = localStorage.getItem(key);
+    return saved ? JSON.parse(saved) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+function writeStored(key: string, value: unknown) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* mantém em memória */ }
+}
+
 export const WorkshopProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [parts, setParts] = useState<Part[]>(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.PARTS);
-    return saved ? JSON.parse(saved) : INITIAL_PARTS;
-  });
+  const [parts, setParts] = useState<Part[]>(() => readStored(STORAGE_KEYS.PARTS, INITIAL_PARTS));
 
-  const [orders, setOrders] = useState<PreServiceCheckIn[]>(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.ORDERS);
-    return saved ? JSON.parse(saved) : INITIAL_ORDERS;
-  });
+  const [orders, setOrders] = useState<PreServiceCheckIn[]>(() => readStored(STORAGE_KEYS.ORDERS, INITIAL_ORDERS));
 
-  const [movements, setMovements] = useState<StockMovement[]>(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.MOVEMENTS);
-    return saved ? JSON.parse(saved) : INITIAL_MOVEMENTS;
-  });
+  const [movements, setMovements] = useState<StockMovement[]>(() => readStored(STORAGE_KEYS.MOVEMENTS, INITIAL_MOVEMENTS));
 
-  const [suppliers, setSuppliers] = useState<Supplier[]>(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.SUPPLIERS);
-    return saved ? JSON.parse(saved) : INITIAL_SUPPLIERS;
-  });
+  const [suppliers, setSuppliers] = useState<Supplier[]>(() => readStored(STORAGE_KEYS.SUPPLIERS, INITIAL_SUPPLIERS));
 
   const [activeTab, setActiveTab] = useState<string>('dashboard');
   const [searchTerm, setSearchTerm] = useState<string>('');
@@ -108,19 +109,19 @@ export const WorkshopProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   // Persistência no LocalStorage
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.PARTS, JSON.stringify(parts));
+    writeStored(STORAGE_KEYS.PARTS, parts);
   }, [parts]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
+    writeStored(STORAGE_KEYS.ORDERS, orders);
   }, [orders]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.MOVEMENTS, JSON.stringify(movements));
+    writeStored(STORAGE_KEYS.MOVEMENTS, movements);
   }, [movements]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.SUPPLIERS, JSON.stringify(suppliers));
+    writeStored(STORAGE_KEYS.SUPPLIERS, suppliers);
   }, [suppliers]);
 
   const showToast = (message: string, type: Toast['type'] = 'success') => {
@@ -290,10 +291,6 @@ export const WorkshopProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setOrders(INITIAL_ORDERS);
     setMovements(INITIAL_MOVEMENTS);
     setSuppliers(INITIAL_SUPPLIERS);
-    localStorage.removeItem(STORAGE_KEYS.PARTS);
-    localStorage.removeItem(STORAGE_KEYS.ORDERS);
-    localStorage.removeItem(STORAGE_KEYS.MOVEMENTS);
-    localStorage.removeItem(STORAGE_KEYS.SUPPLIERS);
     showToast('Banco de dados local restaurado para os dados iniciais.', 'info');
   };
 
