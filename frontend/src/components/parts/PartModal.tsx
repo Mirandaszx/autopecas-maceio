@@ -1,4 +1,5 @@
 import { Dialog } from '../ui/Dialog';
+import { FieldError, fieldErrorProps, focusFirstInvalid } from '../ui/FieldError';
 import React, { useState, useEffect } from 'react';
 import { useWorkshop } from '../../context/WorkshopContext';
 import type { PartCategory, VehicleCompatibility } from '../../types';
@@ -20,6 +21,8 @@ export const PartModal: React.FC = () => {
   const { isPartModalOpen, setIsPartModalOpen, selectedPartForEdit, addPart, updatePart } = useWorkshop();
 
   const [code, setCode] = useState('');
+
+  const [errors, setErrors] = useState<{ code?: string; name?: string }>({});
   const [name, setName] = useState('');
   const [category, setCategory] = useState<PartCategory>('Filtros');
   const [manufacturer, setManufacturer] = useState('');
@@ -101,8 +104,13 @@ export const PartModal: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!code.trim() || !name.trim()) {
-      alert('Por favor, informe o código e o nome da peça.');
+    const found = {
+      code: code.trim() ? undefined : 'Informe o código da peça.',
+      name: name.trim() ? undefined : 'Informe o nome da peça.',
+    };
+    setErrors(found);
+    if (found.code || found.name) {
+      focusFirstInvalid(found, { code: 'PartModal-code', name: 'PartModal-name' });
       return;
     }
 
@@ -171,7 +179,7 @@ export const PartModal: React.FC = () => {
         </div>
 
         {/* Formulário */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-6 max-h-[75vh] overflow-y-auto">
+        <form noValidate onSubmit={handleSubmit} className="p-6 space-y-6 max-h-[75vh] overflow-y-auto">
           {/* Seção 1: Identificação Básica */}
           <div className="space-y-4">
             <h3 className="text-xs font-bold text-orange-400 uppercase tracking-wider flex items-center gap-2">
@@ -189,9 +197,11 @@ export const PartModal: React.FC = () => {
                   required
                   placeholder="Ex: FLT-OC90, FR-203"
                   value={code}
-                  onChange={(e) => setCode(e.target.value)}
+                  onChange={(e) => { setCode(e.target.value); setErrors(prev => ({ ...prev, code: undefined })); }}
+                  {...fieldErrorProps('PartModal-code-error', errors.code)}
                   className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-orange-500/50"
                 />
+                <FieldError id="PartModal-code-error" message={errors.code} />
               </div>
 
               <div className="md:col-span-2">
@@ -203,9 +213,11 @@ export const PartModal: React.FC = () => {
                   required
                   placeholder="Ex: Filtro de Óleo Blindado Motor 1.0/1.6"
                   value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  onChange={(e) => { setName(e.target.value); setErrors(prev => ({ ...prev, name: undefined })); }}
+                  {...fieldErrorProps('PartModal-name-error', errors.name)}
                   className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-orange-500/50"
                 />
+                <FieldError id="PartModal-name-error" message={errors.name} />
               </div>
 
               <div>

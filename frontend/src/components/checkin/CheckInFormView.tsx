@@ -1,5 +1,6 @@
 import { serviceOptions, symptomOptions } from './checkInOptions';
 import React, { useState } from 'react';
+import { FieldError, fieldErrorProps, focusFirstInvalid } from '../ui/FieldError';
 import { useWorkshop } from '../../context/WorkshopContext';
 import type { AllocatedPart } from '../../types';
 import {
@@ -13,11 +14,22 @@ import {
   ClipboardList
 } from 'lucide-react';
 
+const REQUIRED_FIELDS = ['customerName', 'phone', 'make', 'model', 'licensePlate'] as const;
+type RequiredField = typeof REQUIRED_FIELDS[number];
+const REQUIRED_MESSAGES: Record<RequiredField, string> = {
+  customerName: 'Informe o nome do cliente.',
+  phone: 'Informe o telefone do cliente.',
+  make: 'Informe a marca do veículo.',
+  model: 'Informe o modelo do veículo.',
+  licensePlate: 'Informe a placa do veículo.',
+};
+
 export const CheckInFormView: React.FC = () => {
   const { parts, createCheckInOrder, setActiveTab, showToast } = useWorkshop();
 
   // Dados do Cliente
   const [customerName, setCustomerName] = useState('');
+  const [errors, setErrors] = useState<Partial<Record<RequiredField, string>>>({});
   const [phone, setPhone] = useState('');
   const [address, setAddress] = useState('');
   const [city, setCity] = useState('Maceió - AL');
@@ -134,11 +146,18 @@ export const CheckInFormView: React.FC = () => {
   const partsTotal = allocatedParts.reduce((acc, p) => acc + p.totalPrice, 0);
   const grandTotal = partsTotal + Number(estimatedLaborCost);
 
+  const clearError = (field: RequiredField) => setErrors(prev => ({ ...prev, [field]: undefined }));
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!customerName.trim() || !make.trim() || !model.trim()) {
-      alert('Por favor, informe ao menos o Nome do Cliente, Marca e Modelo do Veículo.');
+    const values: Record<RequiredField, string> = { customerName, phone, make, model, licensePlate };
+    const found = Object.fromEntries(REQUIRED_FIELDS
+      .filter(field => !values[field].trim())
+      .map(field => [field, REQUIRED_MESSAGES[field]])) as Partial<Record<RequiredField, string>>;
+    setErrors(found);
+    if (Object.keys(found).length > 0) {
+      focusFirstInvalid(found, Object.fromEntries(REQUIRED_FIELDS.map(field => [field, `CheckInFormView-${field}`])));
       return;
     }
 
@@ -229,7 +248,7 @@ export const CheckInFormView: React.FC = () => {
       </div>
 
       {/* Formulário Principal em Cartão Estilizado (Inspirado no documento físico) */}
-      <form onSubmit={handleSubmit} className="p-6 md:p-8 rounded-3xl bg-slate-900 border border-slate-700/80 shadow-2xl space-y-8">
+      <form noValidate onSubmit={handleSubmit} className="p-6 md:p-8 rounded-3xl bg-slate-900 border border-slate-700/80 shadow-2xl space-y-8">
         {/* Bloco 1: Dados do Cliente */}
         <div className="space-y-4">
           <h2 className="form-section-title">
@@ -244,10 +263,12 @@ export const CheckInFormView: React.FC = () => {
                 type="text"
                 required
                 value={customerName}
-                onChange={(e) => setCustomerName(e.target.value)}
+                onChange={(e) => { setCustomerName(e.target.value); clearError('customerName'); }}
+                {...fieldErrorProps('CheckInFormView-customerName-error', errors.customerName)}
                 placeholder="Ex: João da Silva Santos"
                 className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-orange-500/50"
               />
+              <FieldError id="CheckInFormView-customerName-error" message={errors.customerName} />
             </div>
 
             <div>
@@ -256,10 +277,12 @@ export const CheckInFormView: React.FC = () => {
                 type="text"
                 required
                 value={phone}
-                onChange={(e) => setPhone(e.target.value)}
+                onChange={(e) => { setPhone(e.target.value); clearError('phone'); }}
+                {...fieldErrorProps('CheckInFormView-phone-error', errors.phone)}
                 placeholder="(82) 9____-____"
                 className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-orange-500/50"
               />
+              <FieldError id="CheckInFormView-phone-error" message={errors.phone} />
             </div>
 
             <div className="md:col-span-2">
@@ -299,10 +322,12 @@ export const CheckInFormView: React.FC = () => {
                 type="text"
                 required
                 value={make}
-                onChange={(e) => setMake(e.target.value)}
+                onChange={(e) => { setMake(e.target.value); clearError('make'); }}
+                {...fieldErrorProps('CheckInFormView-make-error', errors.make)}
                 placeholder="Ex: Fiat, Chevrolet"
                 className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-orange-500/50"
               />
+              <FieldError id="CheckInFormView-make-error" message={errors.make} />
             </div>
 
             <div>
@@ -311,10 +336,12 @@ export const CheckInFormView: React.FC = () => {
                 type="text"
                 required
                 value={model}
-                onChange={(e) => setModel(e.target.value)}
+                onChange={(e) => { setModel(e.target.value); clearError('model'); }}
+                {...fieldErrorProps('CheckInFormView-model-error', errors.model)}
                 placeholder="Ex: Argo, Onix, Gol"
                 className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-orange-500/50"
               />
+              <FieldError id="CheckInFormView-model-error" message={errors.model} />
             </div>
 
             <div>
@@ -334,10 +361,12 @@ export const CheckInFormView: React.FC = () => {
                 type="text"
                 required
                 value={licensePlate}
-                onChange={(e) => setLicensePlate(e.target.value.toUpperCase())}
+                onChange={(e) => { setLicensePlate(e.target.value.toUpperCase()); clearError('licensePlate'); }}
+                {...fieldErrorProps('CheckInFormView-licensePlate-error', errors.licensePlate)}
                 placeholder="ABC-1234 / BRA2E19"
                 className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white uppercase focus:outline-none focus:ring-2 focus:ring-orange-500/50"
               />
+              <FieldError id="CheckInFormView-licensePlate-error" message={errors.licensePlate} />
             </div>
 
             <div className="md:col-span-2">

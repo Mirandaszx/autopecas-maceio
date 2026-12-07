@@ -111,3 +111,9 @@
     .app-root .app-dialog[open]::backdrop { opacity: 0; }
   }
 }
+
+/* Avisos flutuantes: saída de 140 ms só com ponteiro (RepHouse, .rh-toast) */
+@media (prefers-reduced-motion: no-preference) {
+  .app-root[data-input='pointer'] .app-toast { transition: opacity 140ms ease, transform 140ms cubic-bezier(.23,1,.32,1); }
+}
+.app-toast[data-state='closed'] { opacity: 0; transform: translateY(4px); }

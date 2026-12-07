@@ -1,4 +1,5 @@
 import { Dialog } from '../ui/Dialog';
+import { FieldError, fieldErrorProps } from '../ui/FieldError';
 import React, { useState } from 'react';
 import { useWorkshop } from '../../context/WorkshopContext';
 import type { MovementType } from '../../types';
@@ -14,6 +15,7 @@ export const StockMovementModal: React.FC = () => {
 
   const [type, setType] = useState<MovementType>('ENTRADA');
   const [quantity, setQuantity] = useState<number>(1);
+  const [quantityError, setQuantityError] = useState<string>();
   const [reason, setReason] = useState('');
   const [technician, setTechnician] = useState('Mecânico Patrick');
 
@@ -24,8 +26,9 @@ export const StockMovementModal: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (quantity <= 0) {
-      alert('A quantidade deve ser maior que zero.');
+    if (!(quantity > 0)) {
+      setQuantityError('A quantidade deve ser maior que zero.');
+      document.getElementById('StockMovementModal-quantity')?.focus();
       return;
     }
 
@@ -87,7 +90,7 @@ export const StockMovementModal: React.FC = () => {
         </div>
 
         {/* Formulário de Movimentação */}
-        <form onSubmit={handleSubmit} className="p-5 space-y-4">
+        <form noValidate onSubmit={handleSubmit} className="p-5 space-y-4">
           {/* Tipo de Movimentação */}
           <div>
             <label className="block text-xs font-semibold text-slate-300 mb-2">
@@ -145,9 +148,11 @@ export const StockMovementModal: React.FC = () => {
               min="1"
               required
               value={quantity}
-              onChange={(e) => setQuantity(Number(e.target.value))}
+              onChange={(e) => { setQuantity(Number(e.target.value)); setQuantityError(undefined); }}
+              {...fieldErrorProps('StockMovementModal-quantity-error', quantityError)}
               className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-orange-500/50"
             />
+            <FieldError id="StockMovementModal-quantity-error" message={quantityError} />
           </div>
 
           {/* Justificativa / Motivo */}
