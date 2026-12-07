@@ -1,6 +1,8 @@
 import { ArrowRight, ClipboardPlus, Layers, MapPin, Waves, PackagePlus, ArrowDownLeft, ArrowUpRight, SlidersHorizontal } from 'lucide-react';
 import { useWorkshop } from '../../context/WorkshopContext';
 import { OrderStatusBadge } from '../checkin/OrderStatusBadge';
+import { PageHeading } from '../ui/Headings';
+import { EmptyState } from '../ui/EmptyState';
 
 const currency = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 
@@ -24,10 +26,8 @@ export function DashboardView() {
 
   return (
     <div className="overview">
-      <div className="page-heading">
-        <div><h1>Visão geral da oficina</h1><p>Estoque, reposição e veículos em atendimento.</p></div>
-        <button className="action-primary" onClick={() => setActiveTab('checkin-new')}><ClipboardPlus size={18} />Novo check-in</button>
-      </div>
+      <PageHeading title="Visão geral da oficina" description="Estoque, reposição e veículos em atendimento."
+        actions={<button className="action-primary" onClick={() => setActiveTab('checkin-new')}><ClipboardPlus size={18} />Novo check-in</button>} />
 
       <dl className="metrics">
         <div><dt>Peças no catálogo</dt><dd>{parts.length}</dd><small>{parts.reduce((n,p) => n + p.currentStock, 0)} unidades em estoque</small></div>
@@ -39,7 +39,7 @@ export function DashboardView() {
       <div className="board-grid">
         <section className="board-panel">
           <div className="panel-heading"><h2>Fila de reposição</h2><button className="text-action" onClick={openCatalog}>Ver catálogo <ArrowRight size={15} /></button></div>
-          {lowStock.length === 0 ? <p className="empty-note">Todas as peças estão acima do estoque mínimo.</p> :
+          {lowStock.length === 0 ? <EmptyState title="Nenhuma peça para repor." description="Todas estão acima do estoque mínimo." /> :
           <ul className="stock-list">{lowStock.map(part => <li key={part.id}>
             <div className="stock-identity"><span className="part-code">{part.code}</span><h3>{part.name}</h3>
               <p><MapPin size={13} />{part.location.aisle} · {part.location.shelf} · {part.location.bin}</p>
@@ -51,7 +51,7 @@ export function DashboardView() {
 
         <section className="board-panel">
           <div className="panel-heading"><h2>Em atendimento</h2><button className="text-action" onClick={() => setActiveTab('orders')} aria-label="Ver todas as ordens de serviço"><ArrowRight size={18} /></button></div>
-          {activeOrders.length === 0 ? <p className="empty-note">Nenhum veículo em atendimento.</p> :
+          {activeOrders.length === 0 ? <EmptyState title="Nenhum veículo em atendimento." description="Os check-ins abertos aparecem aqui." /> :
           <ul className="service-list">{activeOrders.slice(0, 4).map(order => <li key={order.id}>
             <button onClick={() => {setSelectedOrderForDetail(order); setActiveTab('orders');}}>
               <span className="order-top"><span className="part-code">{order.orderNumber}</span><OrderStatusBadge status={order.status} /></span>
@@ -63,7 +63,7 @@ export function DashboardView() {
 
         <section className="board-panel">
           <div className="panel-heading"><h2>Movimentações recentes</h2></div>
-          {movements.length === 0 && <p className="empty-note">O histórico aparece após a primeira movimentação.</p>}
+          {movements.length === 0 && <EmptyState title="Sem movimentações ainda." description="O histórico aparece após a primeira entrada ou saída." />}
           <ul className="movement-list">{movements.slice(0,4).map((m,i) => {
             const Icon = m.type === 'ENTRADA' ? ArrowDownLeft : m.type === 'SAIDA' ? ArrowUpRight : SlidersHorizontal;
             const label = m.type === 'ENTRADA' ? 'Entrada' : m.type === 'SAIDA' ? 'Saída' : 'Ajuste';
@@ -73,7 +73,7 @@ export function DashboardView() {
         </section>
 
         <section className="board-panel"><div className="panel-heading"><h2>Peças por categoria</h2><Layers size={17}/></div>
-          {rankedCategories.length === 0 && <p className="empty-note">Cadastre uma peça para ver a distribuição.</p>}
+          {rankedCategories.length === 0 && <EmptyState title="Nenhuma peça cadastrada." description="Cadastre uma peça para ver a distribuição." />}
           <ul className="category-list">{rankedCategories.map(([category,count]) =>
             <li key={category}><span>{category}</span><b>{count}</b><div><i style={{ width: (count / parts.length * 100) + '%' }} /></div></li>)}</ul>
         </section>

@@ -4,6 +4,9 @@ import React, { useState } from 'react';
 import { useWorkshop } from '../../context/WorkshopContext';
 import type { Supplier } from '../../types';
 import { Truck, Phone, Mail, MapPin, Clock, Plus, Trash2, X, Building } from 'lucide-react';
+import { PageHeading } from '../ui/Headings';
+import { Badge } from '../ui/Badge';
+import { EmptyState } from '../ui/EmptyState';
 
 export const SuppliersView: React.FC = () => {
   const { suppliers, addSupplier, deleteSupplier } = useWorkshop();
@@ -46,51 +49,39 @@ export const SuppliersView: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl font-bold text-white tracking-tight">Fornecedores</h1>
-            <span className="text-xs px-2.5 py-0.5 rounded-full font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
-              {suppliers.length} parceiros
-            </span>
-          </div>
-          <p className="text-xs text-slate-400 mt-1">
-            Consulte contatos, categorias e prazos de entrega.
-          </p>
-        </div>
-
-        <button
-          onClick={() => setIsModalOpen(true)}
-          className="action-primary"
-        >
+      <PageHeading title="Fornecedores" description="Consulte contatos, categorias e prazos de entrega."
+        meta={<Badge>{suppliers.length} {suppliers.length === 1 ? 'parceiro' : 'parceiros'}</Badge>}
+        actions={<button onClick={() => setIsModalOpen(true)} className="action-primary">
           <Plus className="w-4 h-4 stroke-[2.5]" />
           <span>Novo Fornecedor</span>
-        </button>
-      </div>
+        </button>} />
+
+      {suppliers.length === 0 && <EmptyState title="Nenhum fornecedor cadastrado." description="Cadastre os distribuidores de Maceió que atendem a oficina."
+        action={<button onClick={() => setIsModalOpen(true)} className="action-primary"><Plus className="w-4 h-4" />Novo Fornecedor</button>} />}
 
       {/* Grid de Fornecedores */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {suppliers.map((sup) => (
           <div
             key={sup.id}
-            className="p-5 rounded-2xl bg-slate-900 border border-slate-700/80 shadow-lg hover:border-slate-600 transition-all flex flex-col justify-between space-y-4"
+            className="p-5 rounded-2xl bg-surface border border-line/80 shadow-lg hover:border-control transition-all flex flex-col justify-between space-y-4"
           >
             <div className="space-y-3">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                  <div className="p-2.5 rounded-xl bg-warning-soft text-warning border border-warning/20">
                     <Truck className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-base text-white leading-tight">{sup.name}</h3>
-                    <span className="font-mono text-[11px] text-slate-400">{sup.cnpj}</span>
+                    <h3 className="font-bold text-base text-ink leading-tight">{sup.name}</h3>
+                    <span className="font-mono text-[11px] text-muted">{sup.cnpj}</span>
                   </div>
                 </div>
 
                 <button
                   onClick={() => setSupplierToRemove(sup)}
                   aria-label={`Remover ${sup.name}`}
-                  className="p-1.5 text-slate-500 hover:text-rose-400 transition-colors"
+                  className="p-1.5 text-muted hover:text-danger transition-colors"
                   title="Remover fornecedor"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -102,7 +93,7 @@ export const SuppliersView: React.FC = () => {
                 {sup.categoriesSupplied.map((cat, idx) => (
                   <span
                     key={idx}
-                    className="text-[10px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700"
+                    className="text-[10px] px-2 py-0.5 rounded-md bg-raised text-ink border border-line"
                   >
                     {cat}
                   </span>
@@ -110,26 +101,26 @@ export const SuppliersView: React.FC = () => {
               </div>
 
               {/* Contatos */}
-              <div className="p-3 rounded-xl bg-slate-800/40 border border-slate-800 text-xs space-y-1.5">
-                <p className="text-slate-300 flex items-center gap-2">
-                  <Phone className="w-3.5 h-3.5 text-orange-400" />
+              <div className="p-3 rounded-xl bg-raised/40 border border-line text-xs space-y-1.5">
+                <p className="text-ink flex items-center gap-2">
+                  <Phone className="w-3.5 h-3.5 text-accent-ink" />
                   <span>{sup.phone}</span>
                 </p>
                 {sup.email && (
-                  <p className="text-slate-400 flex items-center gap-2 truncate">
-                    <Mail className="w-3.5 h-3.5 text-blue-400" />
+                  <p className="text-muted flex items-center gap-2 truncate">
+                    <Mail className="w-3.5 h-3.5 text-info" />
                     <span>{sup.email}</span>
                   </p>
                 )}
-                <p className="text-slate-400 flex items-center gap-2">
-                  <MapPin className="w-3.5 h-3.5 text-emerald-400" />
+                <p className="text-muted flex items-center gap-2">
+                  <MapPin className="w-3.5 h-3.5 text-success" />
                   <span>{sup.city}</span>
                 </p>
               </div>
             </div>
 
-            <div className="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-              <span className="flex items-center gap-1 text-amber-300 font-medium">
+            <div className="pt-2 border-t border-line flex items-center justify-between text-xs text-muted">
+              <span className="flex items-center gap-1 text-warning font-medium">
                 <Clock className="w-3.5 h-3.5" />
                 Entrega em ~{sup.averageDeliveryDays} dia(s)
               </span>
@@ -142,16 +133,16 @@ export const SuppliersView: React.FC = () => {
       {/* Modal de Cadastro de Fornecedor */}
       {isModalOpen && (
         <Dialog title="Novo fornecedor" onClose={() => setIsModalOpen(false)}>{close => (<>
-          <div className="relative w-full max-w-md bg-slate-900 border border-slate-700 rounded-3xl shadow-2xl overflow-hidden">
-            <div className="flex items-center justify-between p-5 border-b border-slate-800">
-              <h2 className="text-base font-bold text-white flex items-center gap-2">
-                <Building className="w-4 h-4 text-orange-400" />
+          <div className="relative w-full max-w-md bg-surface border border-line rounded-3xl shadow-2xl overflow-hidden">
+            <div className="flex items-center justify-between p-5 border-b border-line">
+              <h2 className="text-base font-bold text-ink flex items-center gap-2">
+                <Building className="w-4 h-4 text-accent-ink" />
                 Cadastrar Fornecedor de Peças
               </h2>
               <button
                 aria-label="Fechar janela"
                 onClick={() => void close()}
-                className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800"
+                className="p-1.5 text-muted hover:text-ink rounded-lg hover:bg-raised"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -159,106 +150,106 @@ export const SuppliersView: React.FC = () => {
 
             <form onSubmit={handleSubmit} className="p-5 space-y-4">
               <div>
-                <label htmlFor="SuppliersView-name" className="block text-xs font-semibold text-slate-300 mb-1">Razão Social / Nome *</label>
+                <label htmlFor="SuppliersView-name" className="block text-xs font-semibold text-ink mb-1">Razão Social / Nome *</label>
                 <input id="SuppliersView-name"
                   type="text"
                   required
                   placeholder="Ex: Distribuidora Alagoas de Peças"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-orange-500"
+                  className="w-full bg-raised border border-line rounded-xl px-3 py-2 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-accent"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="SuppliersView-cnpj" className="block text-xs font-semibold text-slate-300 mb-1">CNPJ</label>
+                  <label htmlFor="SuppliersView-cnpj" className="block text-xs font-semibold text-ink mb-1">CNPJ</label>
                   <input id="SuppliersView-cnpj"
                     type="text"
                     placeholder="00.000.000/0001-00"
                     value={cnpj}
                     onChange={(e) => setCnpj(e.target.value)}
-                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+                    className="w-full bg-raised border border-line rounded-xl px-3 py-2 text-xs text-ink focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label htmlFor="SuppliersView-phone" className="block text-xs font-semibold text-slate-300 mb-1">Telefone</label>
+                  <label htmlFor="SuppliersView-phone" className="block text-xs font-semibold text-ink mb-1">Telefone</label>
                   <input id="SuppliersView-phone"
                     type="text"
                     placeholder="(82) 3333-0000"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+                    className="w-full bg-raised border border-line rounded-xl px-3 py-2 text-xs text-ink focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="SuppliersView-email" className="block text-xs font-semibold text-slate-300 mb-1">E-mail Comercial</label>
+                <label htmlFor="SuppliersView-email" className="block text-xs font-semibold text-ink mb-1">E-mail Comercial</label>
                 <input id="SuppliersView-email"
                   type="email"
                   placeholder="pedidos@empresa.com.br"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+                  className="w-full bg-raised border border-line rounded-xl px-3 py-2 text-xs text-ink focus:outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="SuppliersView-contactPerson" className="block text-xs font-semibold text-slate-300 mb-1">Pessoa de Contato</label>
+                  <label htmlFor="SuppliersView-contactPerson" className="block text-xs font-semibold text-ink mb-1">Pessoa de Contato</label>
                   <input id="SuppliersView-contactPerson"
                     type="text"
                     placeholder="Ex: Vendedor Carlos"
                     value={contactPerson}
                     onChange={(e) => setContactPerson(e.target.value)}
-                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+                    className="w-full bg-raised border border-line rounded-xl px-3 py-2 text-xs text-ink focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label htmlFor="SuppliersView-deliveryDays" className="block text-xs font-semibold text-slate-300 mb-1">Prazo Médio (Dias)</label>
+                  <label htmlFor="SuppliersView-deliveryDays" className="block text-xs font-semibold text-ink mb-1">Prazo Médio (Dias)</label>
                   <input id="SuppliersView-deliveryDays"
                     type="number"
                     min="1"
                     value={deliveryDays}
                     onChange={(e) => setDeliveryDays(Number(e.target.value))}
-                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+                    className="w-full bg-raised border border-line rounded-xl px-3 py-2 text-xs text-ink focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="SuppliersView-city" className="block text-xs font-semibold text-slate-300 mb-1">Localização (Cidade/Bairro)</label>
+                <label htmlFor="SuppliersView-city" className="block text-xs font-semibold text-ink mb-1">Localização (Cidade/Bairro)</label>
                 <input id="SuppliersView-city"
                   type="text"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+                  className="w-full bg-raised border border-line rounded-xl px-3 py-2 text-xs text-ink focus:outline-none"
                 />
               </div>
 
               <div>
-                <label htmlFor="SuppliersView-categories" className="block text-xs font-semibold text-slate-300 mb-1">Categorias Fornecidas</label>
+                <label htmlFor="SuppliersView-categories" className="block text-xs font-semibold text-ink mb-1">Categorias Fornecidas</label>
                 <input id="SuppliersView-categories"
                   type="text"
                   placeholder="Freios, Filtros, Lubrificantes (separar por vírgula)"
                   value={categories}
                   onChange={(e) => setCategories(e.target.value)}
-                  className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+                  className="w-full bg-raised border border-line rounded-xl px-3 py-2 text-xs text-ink focus:outline-none"
                 />
               </div>
 
-              <div className="pt-3 border-t border-slate-800 flex justify-end gap-2">
+              <div className="pt-3 border-t border-line flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => void close()}
-                  className="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold"
+                  className="px-3 py-1.5 rounded-xl bg-raised text-ink text-xs font-semibold"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 text-xs font-bold"
+                  className="px-4 py-1.5 rounded-xl bg-accent hover:bg-accent-hover text-on-accent text-xs font-bold"
                 >
                   Salvar Fornecedor
                 </button>

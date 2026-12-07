@@ -62,7 +62,7 @@ button:disabled { cursor: not-allowed; }
 .metrics { display: grid; grid-template-columns: 1fr 1fr 1.35fr 1fr; padding: 22px 0; border-block: 1px solid var(--rule); }
 .metrics > div { padding-inline: clamp(10px,1.5vw,28px); border-left: 1px solid var(--rule); min-width: 0; }
 .metrics > div:first-child { border: 0; padding-left: 0; }
-.metrics dt { font-weight: 550; color: #d1d6d3; font-size: 14px; }
+.metrics dt { font-weight: 550; color: var(--ink); font-size: 14px; }
 .metrics dd { font-size: clamp(26px,2.4vw,39px); font-weight: 620; line-height: 1.3; margin: 6px 0 1px; letter-spacing: -.035em; overflow-wrap: anywhere; }
 .metrics dd.amount { font-size: clamp(23px,2.24vw,36px); }
 .metrics small, .vehicle-details, .stock-level small, .movement-list small { display: block; color: var(--muted); font-size: 13px; }
@@ -86,18 +86,15 @@ button:disabled { cursor: not-allowed; }
 .service-list button { display: block; width: 100%; text-align: left; padding: 17px 0; }
 .service-list button:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 .order-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
-.status-tag { border-radius: 5px; padding: 2px 7px; font-size: 12px; font-weight: 550; background: #303b42; color: #bad9f1; }
-.status-AGUARDANDO_PECAS { background: #433623; color: #f7cd8a; }
-.status-EM_EXECUCAO { background: #293b34; color: #9fdec0; }
 .vehicle-details { margin-top: 3px; }
 .movement-list li > svg, .coastal > svg { color: var(--accent); flex-shrink: 0; }
 .movement-list li > span { text-align: right; font-size: 12px; color: var(--muted); }.movement-list b { display: block; font-size: 16px; color: var(--ink); }
 .category-list { padding: 8px 0 14px; }
 .category-list li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 8px; padding: 5px 0; font-size: 13px; }
-.board-panel .category-list li { border: 0; }.category-list li > div { grid-column: 1 / -1; background: #333938; height: 3px; }.category-list i { display: block; height: 100%; background: #d9a171; }
+.board-panel .category-list li { border: 0; }.category-list li > div { grid-column: 1 / -1; background: var(--app-raised); height: 3px; }.category-list i { display: block; height: 100%; background: var(--app-accent); }
 .coastal { display: flex; align-items: flex-start; gap: 14px; padding: 20px; }
-.coastal p, .empty-note { color: var(--muted); font-size: 14px; }.empty-note { padding: 20px 0; }
-.coastal ul { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; color: #d5dbd7; font-size: 13px; }
+.coastal p { color: var(--muted); font-size: 14px; }
+.coastal ul { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; color: var(--ink); font-size: 13px; }
 .overview, table { font-variant-numeric: tabular-nums; }
 @media (max-width: 1100px) { .board-grid { grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); }.stock-list li { flex-wrap: wrap; }.stock-identity { flex-basis: 100%; }.stock-level { text-align: left; margin-right: auto; } }
 @media (max-width: 1023px) {
@@ -138,8 +135,6 @@ body:has(.app-dialog[open]) { overflow: hidden; }
 .extension-intro h1 { max-width: 27ch; }.extension-intro p { font-size: 16px; line-height: 1.55; max-width: 64ch; color: var(--muted); margin: 12px 0 18px; }
 .extension-intro > div, .extension-intro span { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; color: var(--muted); font-size: 13px; }
 .extension-intro span { margin-left: 8px; }.extension-intro svg { color: var(--accent); }
-.status-FINALIZADO { background: #263d32; color: #afe3bf; }
-.status-EM_DIAGNOSTICO { background: #383345; color: #d4c3ed; }
 @media (max-width: 480px) { .add-part span { display: none; }.workbar .tool-button { min-width: 39px; } }
 
 /* Navegação inferior (abaixo de 720 px), padrão do RepHouse */
@@ -163,3 +158,18 @@ body:has(.app-dialog[open]) { overflow: hidden; }
 
 /* Nomes longos (peças, clientes) quebram em vez de empurrar a página para o lado */
 .workmain :where(h1, h2, h3, h4, p, li, dd, td) { overflow-wrap: anywhere; }
+
+/* Cabeçalho de tela, etiquetas e estado vazio (WorkspaceUI do RepHouse) */
+.page-eyebrow { color: var(--accent) !important; font-size: 13px !important; font-weight: 600; margin: 0 0 4px !important; }
+.page-title { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.page-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.section-description { color: var(--muted); font-size: 13px; margin-top: 2px; }
+.badge { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 600; line-height: 1.5; white-space: nowrap; background: var(--app-raised); color: var(--ink); }
+.badge[data-tone='success'] { background: var(--app-success-soft); color: var(--app-success); }
+.badge[data-tone='warning'] { background: var(--app-warning-soft); color: var(--app-warning); }
+.badge[data-tone='danger'] { background: var(--app-danger-soft); color: var(--app-danger); }
+.badge[data-tone='info'] { background: var(--app-info-soft); color: var(--app-info); }
+.empty-state { display: grid; justify-items: start; gap: 4px; padding: 20px 0; }
+.empty-state p { font-size: 15px; font-weight: 600; }
+.empty-state small { color: var(--muted); font-size: 14px; }
+.empty-state > :is(button, a) { margin-top: 10px; }
