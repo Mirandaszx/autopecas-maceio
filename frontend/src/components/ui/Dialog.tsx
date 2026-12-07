@@ -13,7 +13,7 @@ export function useDialogClose() {
 type DialogProps = {
   title: string
   onClose: () => void
-  size?: 'md' | 'lg'
+  size?: 'md' | 'lg' | 'sheet'
   role?: 'dialog' | 'alertdialog'
   initialFocus?: RefObject<HTMLElement | null>
   /** Conteúdo, ou função que recebe `close` para botões de fechar animados. */

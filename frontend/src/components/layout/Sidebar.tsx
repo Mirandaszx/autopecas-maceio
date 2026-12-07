@@ -1,43 +1,24 @@
-import { LayoutDashboard, Boxes, ClipboardPlus, ClipboardList, Warehouse, Truck, GraduationCap, MapPin, Menu } from 'lucide-react';
-import { useWorkshop } from '../../context/WorkshopContext';
+import { MapPin } from 'lucide-react'
+import { useWorkshop } from '../../context/WorkshopContext'
+import { NAV_GROUPS } from './navigation'
 
-const groups = [
-  { label: 'Oficina', items: [
-    { id: 'dashboard', label: 'Visão geral', icon: LayoutDashboard },
-    { id: 'checkin-new', label: 'Check-in de veículo', icon: ClipboardPlus },
-    { id: 'orders', label: 'Ordens de serviço', icon: ClipboardList },
-  ] },
-  { label: 'Estoque', items: [
-    { id: 'parts', label: 'Catálogo de peças', icon: Boxes },
-    { id: 'shelves', label: 'Mapa de prateleiras', icon: Warehouse },
-    { id: 'suppliers', label: 'Fornecedores', icon: Truck },
-  ] },
-  { label: 'Extensão', items: [
-    { id: 'extension-info', label: 'Projeto de extensão', icon: GraduationCap },
-  ] },
-];
-
+/** Lateral de 248 px (≥1024) e 208 px (720–1023). Abaixo de 720 px dá lugar à BottomNav. */
 export function Sidebar() {
-  const { activeTab, setActiveTab, orders } = useWorkshop();
-  const activeOrders = orders.filter(order => order.status !== 'FINALIZADO').length;
+  const { activeTab, setActiveTab, orders } = useWorkshop()
+  const activeOrders = orders.filter(order => order.status !== 'FINALIZADO').length
 
   return (
     <aside className="worknav">
-      <div className="compact-nav"><Menu size={18} /><select aria-label="Navegar pelos módulos" value={activeTab} onChange={event => setActiveTab(event.target.value)}>
-        {groups.map(group => <optgroup key={group.label} label={group.label}>
-          {group.items.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
-        </optgroup>)}
-      </select></div>
-      <nav aria-label="Menu principal" className="desktop-nav">
-        {groups.map(group => <div className="nav-group" key={group.label}>
+      <nav aria-label="Menu principal">
+        {NAV_GROUPS.map(group => <div className="nav-group" key={group.label}>
           <p>{group.label}</p>
-          {group.items.map(({ id, label, icon: Icon }) => <button key={id} aria-current={activeTab === id ? 'page' : undefined} onClick={() => setActiveTab(id)}>
-            <Icon size={18} /><span>{label}</span>
+          {group.items.map(({ id, label, icon: Icon }) => <button key={id} type="button" aria-current={activeTab === id ? 'page' : undefined} onClick={() => setActiveTab(id)}>
+            <Icon size={18} aria-hidden="true" /><span>{label}</span>
             {id === 'orders' && activeOrders > 0 && <small aria-label={activeOrders + ' ordens ativas'}>{activeOrders}</small>}
           </button>)}
         </div>)}
       </nav>
-      <div className="nav-footer"><MapPin size={17} /><div><strong>Oficina piloto</strong><span>Maceió, Alagoas</span></div></div>
+      <div className="nav-footer"><MapPin size={17} aria-hidden="true" /><div><strong>Oficina piloto</strong><span>Maceió, Alagoas</span></div></div>
     </aside>
-  );
+  )
 }

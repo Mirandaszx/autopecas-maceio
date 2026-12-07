@@ -3,6 +3,7 @@ import { useInputModality } from './lib/inputModality';
 import { WorkshopProvider, useWorkshop } from './context/WorkshopContext';
 import { Navbar } from './components/layout/Navbar';
 import { Sidebar } from './components/layout/Sidebar';
+import { BottomNav } from './components/layout/BottomNav';
 import { DashboardView } from './components/dashboard/DashboardView';
 import { PartsView } from './components/parts/PartsView';
 import { PartModal } from './components/parts/PartModal';
@@ -46,10 +47,11 @@ export function App() {
         <Navbar />
 
         {/* Layout Principal com Sidebar e Área de Trabalho */}
-        <div className="flex-1 flex flex-col lg:flex-row min-h-0">
+        <div className="flex-1 flex min-h-0">
           <Sidebar />
           <MainContent />
         </div>
+        <BottomNav />
 
         {/* Modais Globais de Peças e Movimentações */}
         <PartModal />
