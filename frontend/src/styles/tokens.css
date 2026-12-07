@@ -29,6 +29,7 @@
   --app-danger: #f4a3a3;
   --app-danger-soft: #4a2626;
   --app-danger-strong: #c2413b;
+  --app-on-danger: #ffffff;
   --app-info: #bad9f1;
   --app-info-soft: #303b42;
 }
@@ -57,6 +58,7 @@
   --app-danger: #a8322d;
   --app-danger-soft: #fbe5e3;
   --app-danger-strong: #a8322d;
+  --app-on-danger: #ffffff;
   --app-info: #1f5f8f;
   --app-info-soft: #e2eef8;
 }
@@ -82,6 +84,7 @@
   --color-danger: var(--app-danger);
   --color-danger-soft: var(--app-danger-soft);
   --color-danger-strong: var(--app-danger-strong);
+  --color-on-danger: var(--app-on-danger);
   --color-info: var(--app-info);
   --color-info-soft: var(--app-info-soft);
 }

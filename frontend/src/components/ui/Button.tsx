@@ -10,7 +10,7 @@ type ButtonProps = ComponentProps<'button'> & {
 const variants = {
   primary: 'bg-accent text-on-accent hover:bg-accent-hover',
   secondary: 'border border-control text-ink hover:bg-raised',
-  danger: 'bg-danger-strong text-white hover:brightness-110',
+  danger: 'bg-danger-strong text-on-danger hover:brightness-110',
   ghost: 'text-muted hover:text-ink hover:bg-raised',
 }
 const sizes = { md: 'min-h-11 px-4 text-sm', sm: 'min-h-9 px-3 text-[13px]' }

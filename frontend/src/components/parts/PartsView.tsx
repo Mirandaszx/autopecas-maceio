@@ -1,5 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { ConfirmDialog } from '../ui/ConfirmDialog';
+import { PageHeading } from '../ui/Headings';
+import { Badge } from '../ui/Badge';
 import { useWorkshop } from '../../context/WorkshopContext';
 import type { Part } from '../../types';
 import {
@@ -149,41 +151,23 @@ export const PartsView: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Header da Tela */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl font-bold text-white tracking-tight">Catálogo de peças</h1>
-            <span className="text-xs px-2.5 py-0.5 rounded-full font-bold bg-orange-500/20 text-orange-400 border border-orange-500/30">
-              {filteredParts.length} {filteredParts.length === 1 ? 'item' : 'itens'}
-            </span>
-          </div>
-          <p className="text-xs text-slate-400 mt-1">
-            Consulte a compatibilidade, o saldo e a localização de cada peça.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2.5">
-          <button
-            onClick={handleOpenAddPart}
-            className="action-primary"
-          >
-            <Plus className="w-4 h-4 stroke-[2.5]" />
-            <span>Cadastrar Peça</span>
-          </button>
-        </div>
-      </div>
+      <PageHeading title="Catálogo de peças" description="Consulte a compatibilidade, o saldo e a localização de cada peça."
+        meta={<Badge>{filteredParts.length} {filteredParts.length === 1 ? 'item' : 'itens'}</Badge>}
+        actions={<button onClick={handleOpenAddPart} className="action-primary">
+          <Plus className="w-4 h-4 stroke-[2.5]" />
+          <span>Cadastrar Peça</span>
+        </button>} />
 
       {/* Alerta de filtro ativo por prateleira se houver */}
       {selectedShelfFilter && (
-        <div className="p-3 rounded-xl bg-purple-950/40 border border-purple-500/40 flex items-center justify-between text-xs text-purple-200">
+        <div className="p-3 rounded-xl bg-accent-soft border border-accent-ink/40 flex items-center justify-between text-xs text-accent-ink">
           <div className="flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-purple-400" />
+            <MapPin className="w-4 h-4 text-accent-ink" />
             <span>Filtrando peças localizadas no: <strong>{selectedShelfFilter}</strong></span>
           </div>
           <button
             onClick={() => setSelectedShelfFilter(null)}
-            className="underline hover:text-white font-semibold"
+            className="underline hover:text-ink font-semibold"
           >
             Remover filtro de prateleira
           </button>
@@ -191,39 +175,39 @@ export const PartsView: React.FC = () => {
       )}
 
       {/* Barra de Filtros e Busca Rápida */}
-      <div className="p-4 rounded-2xl bg-slate-800/60 border border-slate-700/80 space-y-3">
+      <div className="p-4 rounded-2xl bg-raised/60 border border-line/80 space-y-3">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           {/* Busca por Texto */}
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               aria-label="Filtrar peças" placeholder="Nome, código, prateleira ou veículo"
-              className="w-full bg-slate-900 border border-slate-700 rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500/50"
+              className="w-full bg-surface border border-line rounded-xl pl-9 pr-4 py-2 text-xs text-ink placeholder-muted focus:outline-none focus:ring-2 focus:ring-accent/50"
             />
           </div>
 
           {/* Seletores de Ordenação e View Mode */}
           <div className="flex items-center gap-2 flex-wrap">
-            <div className="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs text-slate-300">
-              <ArrowUpDown className="w-3.5 h-3.5 text-slate-400" />
+            <div className="flex items-center gap-1.5 bg-surface border border-line rounded-xl px-2.5 py-1.5 text-xs text-ink">
+              <ArrowUpDown className="w-3.5 h-3.5 text-muted" />
               <span>Ordenar:</span>
               <select
                 aria-label="Ordenar peças por"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
-                className="bg-transparent border-none text-white focus:outline-none text-xs cursor-pointer"
+                className="bg-transparent border-none text-ink focus:outline-none text-xs cursor-pointer"
               >
-                <option value="name" className="bg-slate-900">Nome</option>
-                <option value="code" className="bg-slate-900">Código SKU</option>
-                <option value="stock" className="bg-slate-900">Estoque</option>
-                <option value="price" className="bg-slate-900">Preço</option>
+                <option value="name" className="bg-surface">Nome</option>
+                <option value="code" className="bg-surface">Código SKU</option>
+                <option value="stock" className="bg-surface">Estoque</option>
+                <option value="price" className="bg-surface">Preço</option>
               </select>
               <button
                 onClick={() => setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc')}
-                className="p-0.5 text-slate-400 hover:text-white"
+                className="p-0.5 text-muted hover:text-ink"
                 title="Inverter ordem"
               >
                 {sortOrder === 'asc' ? '↑' : '↓'}
@@ -231,11 +215,11 @@ export const PartsView: React.FC = () => {
             </div>
 
             {/* Alternar Tabela vs Cards */}
-            <div className="flex items-center bg-slate-900 border border-slate-700 rounded-xl p-1">
+            <div className="flex items-center bg-surface border border-line rounded-xl p-1">
               <button
                 onClick={() => setViewMode('table')}
                 className={`p-1.5 rounded-lg transition-colors ${
-                  viewMode === 'table' ? 'bg-orange-500 text-slate-950 font-bold' : 'text-slate-400 hover:text-white'
+                  viewMode === 'table' ? 'bg-accent text-on-accent font-bold' : 'text-muted hover:text-on-accent'
                 }`}
                 aria-pressed={viewMode === 'table'} title="Visualização em tabela"
               >
@@ -244,7 +228,7 @@ export const PartsView: React.FC = () => {
               <button
                 onClick={() => setViewMode('cards')}
                 className={`p-1.5 rounded-lg transition-colors ${
-                  viewMode === 'cards' ? 'bg-orange-500 text-slate-950 font-bold' : 'text-slate-400 hover:text-white'
+                  viewMode === 'cards' ? 'bg-accent text-on-accent font-bold' : 'text-muted hover:text-on-accent'
                 }`}
                 aria-pressed={viewMode === 'cards'} title="Visualização em cartões"
               >
@@ -255,9 +239,9 @@ export const PartsView: React.FC = () => {
         </div>
 
         {/* Filtros Rápidos (Pills) */}
-        <div className="flex items-center gap-2 flex-wrap pt-1 border-t border-slate-700/60 text-xs">
-          <span className="text-slate-400 font-semibold flex items-center gap-1">
-            <Filter className="w-3 h-3 text-orange-400" />
+        <div className="flex items-center gap-2 flex-wrap pt-1 border-t border-line/60 text-xs">
+          <span className="text-muted font-semibold flex items-center gap-1">
+            <Filter className="w-3 h-3 text-accent-ink" />
             <span>Filtros:</span>
           </span>
 
@@ -266,7 +250,7 @@ export const PartsView: React.FC = () => {
             aria-label="Categoria de peças"
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-slate-200 text-xs focus:outline-none"
+            className="bg-surface border border-line rounded-lg px-2.5 py-1 text-ink text-xs focus:outline-none"
           >
             {categories.map((c) => (
               <option key={c} value={c}>
@@ -280,11 +264,11 @@ export const PartsView: React.FC = () => {
             onClick={() => setOnlyLowStock(!onlyLowStock)}
             className={`px-3 py-1 rounded-lg border font-medium transition-colors flex items-center gap-1.5 ${
               onlyLowStock
-                ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
-                : 'bg-slate-900/60 text-slate-400 border-slate-700 hover:text-white'
+                ? 'bg-warning-soft text-warning border-warning/40'
+                : 'bg-surface/60 text-muted border-line hover:text-ink'
             }`}
           >
-            <AlertTriangle className="w-3 h-3 text-amber-400" />
+            <AlertTriangle className="w-3 h-3 text-warning" />
             <span>No mínimo ou abaixo</span>
           </button>
 
@@ -293,11 +277,11 @@ export const PartsView: React.FC = () => {
             onClick={() => setOnlyMaceioWeather(!onlyMaceioWeather)}
             className={`px-3 py-1 rounded-lg border font-medium transition-colors flex items-center gap-1.5 ${
               onlyMaceioWeather
-                ? 'bg-blue-500/20 text-blue-300 border-blue-500/40'
-                : 'bg-slate-900/60 text-slate-400 border-slate-700 hover:text-white'
+                ? 'bg-info-soft text-info border-info/40'
+                : 'bg-surface/60 text-muted border-line hover:text-ink'
             }`}
           >
-            <Sparkles className="w-3 h-3 text-blue-400" />
+            <Sparkles className="w-3 h-3 text-info" />
             <span>Sensíveis à maresia</span>
           </button>
         </div>
@@ -305,10 +289,10 @@ export const PartsView: React.FC = () => {
 
       {/* Conteúdo: Tabela ou Cards */}
       {filteredParts.length === 0 ? (
-        <div className="p-12 text-center rounded-3xl bg-slate-800/40 border border-slate-700/60 space-y-3">
-          <Boxes className="w-12 h-12 text-slate-600 mx-auto" />
-          <h3 className="text-base font-bold text-slate-300">Nenhuma peça encontrada</h3>
-          <p className="text-xs text-slate-500 max-w-sm mx-auto">
+        <div className="p-12 text-center rounded-3xl bg-raised/40 border border-line/60 space-y-3">
+          <Boxes className="w-12 h-12 text-muted mx-auto" />
+          <h3 className="text-base font-bold text-ink">Nenhuma peça encontrada</h3>
+          <p className="text-xs text-muted max-w-sm mx-auto">
             Não foram encontradas peças com os filtros ou termo de busca informado.
           </p>
           <button
@@ -319,17 +303,17 @@ export const PartsView: React.FC = () => {
               setOnlyMaceioWeather(false);
               setSelectedShelfFilter(null);
             }}
-            className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-orange-400 font-semibold"
+            className="px-4 py-2 rounded-xl bg-raised hover:bg-raised text-xs text-accent-ink font-semibold"
           >
             Limpar todos os filtros
           </button>
         </div>
       ) : viewMode === 'table' ? (
         /* VISUALIZAÇÃO EM TABELA */
-        <div className="overflow-x-auto rounded-2xl border border-slate-700/80 bg-slate-900 shadow-xl">
+        <div className="overflow-x-auto rounded-2xl border border-line/80 bg-surface shadow-xl">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-slate-800/90 text-slate-400 font-bold border-b border-slate-700 uppercase tracking-wider text-[11px]">
+              <tr className="bg-raised/90 text-muted font-bold border-b border-line uppercase tracking-wider text-[11px]">
                 <th className="py-3 px-4">Código / Peça</th>
                 <th className="py-3 px-4">Categoria & Fabricante</th>
                 <th className="py-3 px-4">Localização Oficina</th>
@@ -339,18 +323,18 @@ export const PartsView: React.FC = () => {
                 <th className="py-3 px-4 text-center">Ações</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800">
+            <tbody className="divide-y divide-line">
               {filteredParts.map((part) => {
                 const isLow = part.currentStock <= part.minStock;
                 return (
                   <tr
                     key={part.id}
-                    className="hover:bg-slate-800/50 transition-colors group"
+                    className="hover:bg-raised/50 transition-colors group"
                   >
                     {/* Código e Nome */}
                     <td className="py-3.5 px-4">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-800 text-orange-400 border border-slate-700">
+                        <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-raised text-accent-ink border border-line">
                           {part.code}
                         </span>
                         {part.criticalMaceioWeather && (
@@ -362,26 +346,26 @@ export const PartsView: React.FC = () => {
                           </span>
                         )}
                       </div>
-                      <p className="font-semibold text-white mt-1 group-hover:text-orange-300 transition-colors">
+                      <p className="font-semibold text-ink mt-1 group-hover:text-accent-ink transition-colors">
                         {part.name}
                       </p>
                     </td>
 
                     {/* Categoria & Fabricante */}
                     <td className="py-3.5 px-4">
-                      <span className="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                      <span className="text-[11px] px-2 py-0.5 rounded-full bg-raised text-ink border border-line">
                         {part.category}
                       </span>
-                      <p className="text-[11px] text-slate-400 mt-1 font-medium">{part.manufacturer}</p>
+                      <p className="text-[11px] text-muted mt-1 font-medium">{part.manufacturer}</p>
                     </td>
 
                     {/* Localização Física */}
                     <td className="py-3.5 px-4">
-                      <div className="flex items-start gap-1.5 text-slate-300">
-                        <MapPin className="w-3.5 h-3.5 text-orange-400 shrink-0 mt-0.5" />
+                      <div className="flex items-start gap-1.5 text-ink">
+                        <MapPin className="w-3.5 h-3.5 text-accent-ink shrink-0 mt-0.5" />
                         <div>
-                          <p className="font-medium text-white">{part.location.aisle}</p>
-                          <p className="text-[11px] text-slate-400">
+                          <p className="font-medium text-ink">{part.location.aisle}</p>
+                          <p className="text-[11px] text-muted">
                             {part.location.shelf} ({part.location.bin})
                           </p>
                         </div>
@@ -392,17 +376,17 @@ export const PartsView: React.FC = () => {
                     <td className="py-3.5 px-4 max-w-[200px]">
                       {part.compatibility.length > 0 ? (
                         <div className="space-y-0.5">
-                          <p className="text-[11px] font-medium text-slate-200 truncate">
+                          <p className="text-[11px] font-medium text-ink truncate">
                             {part.compatibility[0].make} {part.compatibility[0].model}
                           </p>
                           {part.compatibility.length > 1 && (
-                            <span className="text-[10px] text-slate-400">
+                            <span className="text-[10px] text-muted">
                               +{part.compatibility.length - 1} outros modelos
                             </span>
                           )}
                         </div>
                       ) : (
-                        <span className="text-[11px] text-slate-500">Universal</span>
+                        <span className="text-[11px] text-muted">Universal</span>
                       )}
                     </td>
 
@@ -412,13 +396,13 @@ export const PartsView: React.FC = () => {
                         <span
                           className={`text-sm font-black px-2 py-0.5 rounded-lg ${
                             isLow
-                              ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
-                              : 'text-emerald-400 font-bold'
+                              ? 'bg-danger-soft text-danger border border-danger/30'
+                              : 'text-success font-bold'
                           }`}
                         >
                           {part.currentStock} {part.unit}
                         </span>
-                        <span className="text-[10px] text-slate-400 mt-0.5">
+                        <span className="text-[10px] text-muted mt-0.5">
                           Mínimo: {part.minStock}
                         </span>
                       </div>
@@ -426,10 +410,10 @@ export const PartsView: React.FC = () => {
 
                     {/* Preço de Venda */}
                     <td className="py-3.5 px-4 text-right">
-                      <div className="font-bold text-white text-sm">
+                      <div className="font-bold text-ink text-sm">
                         {part.sellingPrice.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
                       </div>
-                      <div className="text-[10px] text-slate-400">
+                      <div className="text-[10px] text-muted">
                         Custo: {part.costPrice.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
                       </div>
                     </td>
@@ -439,28 +423,28 @@ export const PartsView: React.FC = () => {
                       <div className="flex items-center justify-center gap-1">
                         <button
                           onClick={() => setDetailedPart(part)}
-                          className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
+                          className="p-1.5 text-muted hover:text-ink rounded-lg hover:bg-raised transition-colors"
                           title="Ver ficha completa da peça"
                         >
                           <Eye className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => handleMoveStock(part)}
-                          className="p-1.5 text-orange-400 hover:text-orange-300 rounded-lg hover:bg-orange-500/10 transition-colors"
+                          className="p-1.5 text-accent-ink hover:text-accent-ink rounded-lg hover:bg-accent-soft transition-colors"
                           title="Movimentar estoque (Entrada/Saída)"
                         >
                           <ArrowRightLeft className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => handleEdit(part)}
-                          className="p-1.5 text-blue-400 hover:text-blue-300 rounded-lg hover:bg-blue-500/10 transition-colors"
+                          className="p-1.5 text-info hover:text-info rounded-lg hover:bg-info-soft transition-colors"
                           title="Editar cadastro"
                         >
                           <Edit2 className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => setPartToRemove(part)}
-                          className="p-1.5 text-rose-400 hover:text-rose-300 rounded-lg hover:bg-rose-500/10 transition-colors"
+                          className="p-1.5 text-danger hover:text-danger rounded-lg hover:bg-danger-soft transition-colors"
                           title="Excluir peça"
                           aria-label={`Remover ${part.name}`}
                         >
@@ -482,46 +466,46 @@ export const PartsView: React.FC = () => {
             return (
               <div
                 key={part.id}
-                className="p-5 rounded-2xl bg-slate-900 border border-slate-700/80 shadow-md hover:border-orange-500/50 transition-all flex flex-col justify-between space-y-4"
+                className="p-5 rounded-2xl bg-surface border border-line/80 shadow-md hover:border-accent-ink/50 transition-all flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-800 text-orange-400 border border-slate-700">
+                    <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-raised text-accent-ink border border-line">
                       {part.code}
                     </span>
                     <span
                       className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
                         isLow
-                          ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
-                          : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                          ? 'bg-danger-soft text-danger border border-danger/30'
+                          : 'bg-success-soft text-success border border-success/30'
                       }`}
                     >
                       {part.currentStock} {part.unit} em estoque
                     </span>
                   </div>
 
-                  <h3 className="font-bold text-base text-white leading-snug">{part.name}</h3>
+                  <h3 className="font-bold text-base text-ink leading-snug">{part.name}</h3>
 
-                  <div className="p-2.5 rounded-xl bg-slate-800/60 border border-slate-700 text-xs space-y-1">
-                    <div className="flex items-center gap-1.5 text-orange-300 font-medium">
-                      <MapPin className="w-3.5 h-3.5 text-orange-400" />
+                  <div className="p-2.5 rounded-xl bg-raised/60 border border-line text-xs space-y-1">
+                    <div className="flex items-center gap-1.5 text-accent-ink font-medium">
+                      <MapPin className="w-3.5 h-3.5 text-accent-ink" />
                       <span>{part.location.aisle} • {part.location.shelf}</span>
                     </div>
-                    <p className="text-[11px] text-slate-400 pl-5">Gaveta/Caixa: {part.location.bin}</p>
+                    <p className="text-[11px] text-muted pl-5">Gaveta/Caixa: {part.location.bin}</p>
                   </div>
 
-                  <div className="flex items-center justify-between text-xs text-slate-400 pt-1">
-                    <span>Marca: <strong className="text-slate-200">{part.manufacturer}</strong></span>
-                    <span className="text-emerald-400 font-bold text-sm">
+                  <div className="flex items-center justify-between text-xs text-muted pt-1">
+                    <span>Marca: <strong className="text-ink">{part.manufacturer}</strong></span>
+                    <span className="text-success font-bold text-sm">
                       {part.sellingPrice.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
                     </span>
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
+                <div className="pt-3 border-t border-line flex items-center justify-between gap-2">
                   <button
                     onClick={() => setDetailedPart(part)}
-                    className="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center justify-center gap-1 transition-colors"
+                    className="flex-1 py-2 rounded-xl bg-raised hover:bg-raised text-ink text-xs font-semibold flex items-center justify-center gap-1 transition-colors"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     <span>Detalhes</span>
@@ -529,7 +513,7 @@ export const PartsView: React.FC = () => {
 
                   <button
                     onClick={() => handleMoveStock(part)}
-                    className="flex-1 py-2 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 text-xs font-bold flex items-center justify-center gap-1 transition-all"
+                    className="flex-1 py-2 rounded-xl bg-accent hover:bg-accent-hover text-on-accent text-xs font-bold flex items-center justify-center gap-1 transition-all"
                   >
                     <ArrowRightLeft className="w-3.5 h-3.5" />
                     <span>Movimentar</span>

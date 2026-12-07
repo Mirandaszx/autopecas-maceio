@@ -1,13 +1,21 @@
 import { test, expect } from '@playwright/test'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 
-/** Telas já migradas para os tokens semânticos: nenhuma cor fixa do Tailwind pode voltar. */
-const MIGRADOS = ['dashboard/DashboardView', 'shelves/ShelfLocatorView', 'suppliers/SuppliersView', 'extension/ExtensionProjectView']
-const ANTIGAS = /\b(?:bg|text|border|ring|from|to|via|divide|placeholder|accent|fill|stroke|shadow|outline)-(?:slate|orange|emerald|amber|rose|red|blue|sky|white|black|green|yellow|purple|indigo|teal|cyan|gray|zinc|neutral)\b/
+/** Nenhum componente pode usar cor fixa do Tailwind: só os tokens semânticos (bg-surface, text-ink...). */
+const ANTIGAS = /\b(?:bg|text|border|ring|from|to|via|divide|placeholder|accent|fill|stroke|shadow|outline)-(?:slate|orange|emerald|amber|rose|red|blue|sky|white|black|green|yellow|purple|indigo|teal|cyan|gray|zinc|neutral)\b/g
 
-for (const arquivo of MIGRADOS) {
+function arquivosTsx(pasta: string): string[] {
+  return readdirSync(pasta, { withFileTypes: true }).flatMap(item =>
+    item.isDirectory() ? arquivosTsx(join(pasta, item.name)) : item.name.endsWith('.tsx') ? [join(pasta, item.name)] : [])
+}
+
+for (const arquivo of arquivosTsx('src')) {
   test(`${arquivo} usa só tokens`, () => {
-    const fonte = readFileSync(`src/components/${arquivo}.tsx`, 'utf8')
-    expect(fonte.match(new RegExp(ANTIGAS, 'g')) ?? []).toEqual([])
+    expect(readFileSync(arquivo, 'utf8').match(ANTIGAS) ?? []).toEqual([])
   })
 }
+
+test('index.css não redefine mais a paleta slate/orange', () => {
+  expect(readFileSync('src/index.css', 'utf8')).not.toMatch(/--color-(slate|orange)-/)
+})

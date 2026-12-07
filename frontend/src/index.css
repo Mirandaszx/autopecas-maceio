@@ -3,19 +3,6 @@
 
 @theme {
   --font-sans: "Segoe UI", Roboto, sans-serif;
-  --color-slate-950: #131617;
-  --color-slate-900: #1b1f20;
-  --color-slate-800: #282d2e;
-  --color-slate-750: #313637;
-  --color-slate-700: #42494a;
-  --color-slate-600: #586162;
-  --color-slate-500: #9da6a5;
-  --color-slate-400: #afb7b6;
-  --color-slate-300: #ced4d2;
-  --color-slate-100: #f4f4ef;
-  --color-orange-500: #ffae60;
-  --color-orange-400: #ffbf80;
-  --color-orange-300: #ffd3a7;
   --radius-3xl: 1rem;
 }
 :root {
@@ -157,7 +144,7 @@ body:has(.app-dialog[open]) { overflow: hidden; }
 .more-list svg { color: var(--accent); }
 
 /* Nomes longos (peças, clientes) quebram em vez de empurrar a página para o lado */
-.workmain :where(h1, h2, h3, h4, p, li, dd, td) { overflow-wrap: anywhere; }
+.workmain :where(h1, h2, h3, h4, p, li, dd) { overflow-wrap: anywhere; }
 
 /* Cabeçalho de tela, etiquetas e estado vazio (WorkspaceUI do RepHouse) */
 .page-eyebrow { color: var(--accent) !important; font-size: 13px !important; font-weight: 600; margin: 0 0 4px !important; }
