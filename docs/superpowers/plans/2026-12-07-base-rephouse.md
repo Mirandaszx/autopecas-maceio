@@ -76,7 +76,7 @@
 
 ---
 
-### Tarefa 1: Playwright, tokens e tema claro/escuro
+### Task 1: Playwright, tokens e tema claro/escuro
 
 **Files:**
 - Create: `frontend/playwright.config.ts`, `frontend/testes/apoio.ts`, `frontend/testes/tema.spec.ts`, `frontend/src/styles/tokens.css`, `frontend/src/lib/appearance.ts`, `frontend/src/lib/inputModality.ts`, `frontend/src/components/ui/ThemeSwitch.tsx`
@@ -149,7 +149,7 @@ Expected: 5 passed; tsc sem saída.
 
 ---
 
-### Tarefa 2: Diálogos (`useDialogMotion`, `Dialog`, `ConfirmDialog`, `Button`) e fim do `window.confirm`
+### Task 2: Diálogos (`useDialogMotion`, `Dialog`, `ConfirmDialog`, `Button`) e fim do `window.confirm`
 
 **Files:**
 - Create: `frontend/src/components/ui/useDialogMotion.ts`, `frontend/src/components/ui/Dialog.tsx`, `frontend/src/components/ui/ConfirmDialog.tsx`, `frontend/src/components/ui/Button.tsx`, `frontend/testes/dialogos.spec.ts`
@@ -207,7 +207,7 @@ test('remover fornecedor pede confirmação', async ({ page }) => { /* Fornecedo
 
 ---
 
-### Tarefa 3: Validação inline, envio único e toasts no padrão RepHouse
+### Task 3: Validação inline, envio único e toasts no padrão RepHouse
 
 **Files:**
 - Create: `frontend/src/components/ui/FieldError.tsx`, `frontend/src/components/ui/Toast.tsx`, `frontend/testes/formularios.spec.ts`
@@ -262,7 +262,7 @@ test('toast de sucesso aparece e fecha pelo botão', async ({ page }) => {
 
 ---
 
-### Tarefa 4: Layout responsivo e navegação inferior
+### Task 4: Layout responsivo e navegação inferior
 
 **Files:**
 - Create: `frontend/src/components/layout/navigation.ts`, `frontend/src/components/layout/BottomNav.tsx`, `frontend/testes/layout.spec.ts`
@@ -315,7 +315,7 @@ Se `localStorage` estiver vazio na primeira carga, o helper grava antes: `abrirA
 
 ---
 
-### Tarefa 5: Migrar Visão geral, Prateleiras, Fornecedores e Extensão para tokens + `Badge`/cabeçalhos
+### Task 5: Migrar Visão geral, Prateleiras, Fornecedores e Extensão para tokens + `Badge`/cabeçalhos
 
 **Files:**
 - Create: `frontend/src/components/ui/Badge.tsx`, `frontend/src/components/ui/Headings.tsx`, `frontend/src/components/ui/EmptyState.tsx`, `frontend/testes/capturas.spec.ts`, `frontend/testes/migracao.spec.ts`
@@ -349,7 +349,7 @@ for (const f of MIGRADOS) test(`${f} usa só tokens`, () => {
 
 ---
 
-### Tarefa 6: Migrar Peças, Check-in e Ordens; remover a paleta antiga; impressão clara
+### Task 6: Migrar Peças, Check-in e Ordens; remover a paleta antiga; impressão clara
 
 **Files:**
 - Modify: `frontend/src/components/parts/PartsView.tsx`, `PartModal.tsx`, `PartDetailModal.tsx`, `StockMovementModal.tsx`, `frontend/src/components/checkin/CheckInFormView.tsx`, `OrdersListView.tsx`, `OrderStatusBadge.tsx` (passa a renderizar `Badge`: `AGUARDANDO_PECAS`→warning, `EM_EXECUCAO`→success, `FINALIZADO`→neutral, `EM_DIAGNOSTICO`→info, demais→neutral), `frontend/src/index.css` (remover as sobrescritas `--color-slate-*`/`--color-orange-*` do `@theme`; remover `.status-*`; no `@media print`, forçar os tokens claros em `.app-dialog[open]`), `frontend/testes/migracao.spec.ts` (`MIGRADOS` passa a ser **todos** os `.tsx` de `src/`, via `readdirSync` recursivo)
@@ -383,7 +383,7 @@ test('ficha impressa com tema escuro sai clara', async ({ page }) => {
 
 ---
 
-### Tarefa 7: `DESIGN.md` e verificação final
+### Task 7: `DESIGN.md` e verificação final
 
 **Files:**
 - Create: `frontend/DESIGN.md`
