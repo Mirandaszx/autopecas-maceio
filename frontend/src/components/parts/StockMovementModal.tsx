@@ -1,5 +1,6 @@
 import { Dialog } from '../ui/Dialog';
-import { FieldError, fieldErrorProps } from '../ui/FieldError';
+import { FieldError } from '../ui/FieldError';
+import { fieldErrorProps } from '../../lib/fieldErrors';
 import React, { useState } from 'react';
 import { useWorkshop } from '../../context/WorkshopContext';
 import type { MovementType } from '../../types';

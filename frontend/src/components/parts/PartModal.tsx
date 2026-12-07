@@ -1,5 +1,6 @@
 import { Dialog } from '../ui/Dialog';
-import { FieldError, fieldErrorProps, focusFirstInvalid } from '../ui/FieldError';
+import { FieldError } from '../ui/FieldError';
+import { fieldErrorProps, focusFirstInvalid } from '../../lib/fieldErrors';
 import React, { useState, useEffect } from 'react';
 import { useWorkshop } from '../../context/WorkshopContext';
 import type { PartCategory, VehicleCompatibility } from '../../types';

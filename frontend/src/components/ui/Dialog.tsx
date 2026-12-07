@@ -1,14 +1,7 @@
-import { createContext, use, useCallback, useEffect, useRef, type ReactNode, type RefObject } from 'react'
+import { useCallback, useEffect, useRef, type ReactNode, type RefObject } from 'react'
 import { useDialogMotion } from './useDialogMotion'
+import { DialogCloseContext } from './dialogClose'
 
-const DialogCloseContext = createContext<(() => Promise<void>) | null>(null)
-
-/** Fecha o diálogo em volta com a animação de saída e depois chama o `onClose` dele. */
-export function useDialogClose() {
-  const close = use(DialogCloseContext)
-  if (!close) throw new Error('useDialogClose precisa estar dentro de <Dialog>')
-  return close
-}
 
 type DialogProps = {
   title: string

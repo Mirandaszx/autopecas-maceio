@@ -1,5 +1,6 @@
 import { useRef, type ReactNode, type RefObject } from 'react'
-import { Dialog, useDialogClose } from './Dialog'
+import { Dialog } from './Dialog'
+import { useDialogClose } from './dialogClose'
 import { Button } from './Button'
 
 type ConfirmDialogProps = {

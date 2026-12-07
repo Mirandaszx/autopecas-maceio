@@ -1,6 +1,7 @@
 import { serviceOptions, symptomOptions } from './checkInOptions';
 import React, { useState } from 'react';
-import { FieldError, fieldErrorProps, focusFirstInvalid } from '../ui/FieldError';
+import { FieldError } from '../ui/FieldError';
+import { fieldErrorProps, focusFirstInvalid } from '../../lib/fieldErrors';
 import { PageHeading } from '../ui/Headings';
 import { Badge } from '../ui/Badge';
 import { useWorkshop } from '../../context/WorkshopContext';
