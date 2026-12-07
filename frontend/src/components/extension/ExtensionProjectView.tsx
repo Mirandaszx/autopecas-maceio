@@ -15,7 +15,7 @@ export const ExtensionProjectView: React.FC = () => {
       name: 'Mateus',
       role: 'Arquitetura, banco de dados e engenharia de software',
       speech:
-        'Visão estratégica do projeto de extensão: levar modernização, controle de suprimentos e tecnologia acessível para oficinas mecânicas de Maceió.'
+        'Escolha de tecnologias robustas (React, TypeScript, Tailwind, Node.js), interface de alta usabilidade e integração de dados de estoque.'
     },
     {
       name: 'Erick',
@@ -39,7 +39,7 @@ export const ExtensionProjectView: React.FC = () => {
       name: 'Patrick',
       role: 'Arquitetura Tecnológica & Impacto',
       speech:
-        'Escolha de tecnologias robustas (React, TypeScript, Tailwind, Node.js), interface de alta usabilidade e integração de dados de estoque.'
+        'Visão estratégica do projeto de extensão: levar modernização, controle de suprimentos e tecnologia acessível para oficinas mecânicas de Maceió.'
     }
   ];
 
