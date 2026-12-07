@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
+import { carregarDoServidor, salvarNoServidor, type Colecao } from '../lib/api';
 import type { Part, PreServiceCheckIn, StockMovement, Supplier, MovementType, ServiceOrderStatus } from '../types';
 import { INITIAL_PARTS, INITIAL_ORDERS, INITIAL_MOVEMENTS, INITIAL_SUPPLIERS } from '../data/mockData';
 
@@ -8,7 +9,11 @@ interface Toast {
   type: 'success' | 'error' | 'info' | 'warning';
 }
 
+/** Onde os dados estão sendo gravados: no SQLite (servidor) ou só no navegador. */
+export type SyncStatus = 'carregando' | 'servidor' | 'local';
+
 interface WorkshopContextType {
+  syncStatus: SyncStatus;
   parts: Part[];
   orders: PreServiceCheckIn[];
   movements: StockMovement[];
@@ -107,21 +112,60 @@ export const WorkshopProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const [toasts, setToasts] = useState<Toast[]>([]);
 
-  // Persistência no LocalStorage
+  // Sincronização com o SQLite (backend/). O navegador continua como cópia: sem servidor, nada se perde.
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>('carregando');
+  const serverReady = useRef(false);
+  const latest = useRef({ parts, orders, movements, suppliers });
+  const timers = useRef<Partial<Record<Colecao, number>>>({});
+  useEffect(() => { latest.current = { parts, orders, movements, suppliers }; });
+
+  useEffect(() => {
+    let ativo = true;
+    void carregarDoServidor().then(async dados => {
+      if (!ativo) return;
+      if (!dados) { setSyncStatus('local'); return; }
+      // Banco com dados tem prioridade; coleção vazia no banco recebe o que já está no navegador.
+      const envios: Promise<boolean>[] = [];
+      if (dados.parts.length) setParts(dados.parts as Part[]); else envios.push(salvarNoServidor('parts', latest.current.parts));
+      if (dados.orders.length) setOrders(dados.orders as PreServiceCheckIn[]); else envios.push(salvarNoServidor('orders', latest.current.orders));
+      if (dados.movements.length) setMovements(dados.movements as StockMovement[]); else envios.push(salvarNoServidor('movements', latest.current.movements));
+      if (dados.suppliers.length) setSuppliers(dados.suppliers as Supplier[]); else envios.push(salvarNoServidor('suppliers', latest.current.suppliers));
+      const gravou = (await Promise.all(envios)).every(Boolean);
+      if (!ativo) return;
+      serverReady.current = true;
+      setSyncStatus(gravou ? 'servidor' : 'local');
+    });
+    return () => { ativo = false; };
+  }, []);
+
+  /** Grava a coleção no servidor 300 ms depois da última mudança (várias edições seguidas = uma gravação). */
+  const enviarAoServidor = (colecao: Colecao, itens: unknown[]) => {
+    if (!serverReady.current) return;
+    window.clearTimeout(timers.current[colecao]);
+    timers.current[colecao] = window.setTimeout(() => {
+      void salvarNoServidor(colecao, itens).then(ok => setSyncStatus(ok ? 'servidor' : 'local'));
+    }, 300);
+  };
+
+  // Persistência: navegador sempre; servidor quando disponível
   useEffect(() => {
     writeStored(STORAGE_KEYS.PARTS, parts);
+    enviarAoServidor('parts', parts);
   }, [parts]);
 
   useEffect(() => {
     writeStored(STORAGE_KEYS.ORDERS, orders);
+    enviarAoServidor('orders', orders);
   }, [orders]);
 
   useEffect(() => {
     writeStored(STORAGE_KEYS.MOVEMENTS, movements);
+    enviarAoServidor('movements', movements);
   }, [movements]);
 
   useEffect(() => {
     writeStored(STORAGE_KEYS.SUPPLIERS, suppliers);
+    enviarAoServidor('suppliers', suppliers);
   }, [suppliers]);
 
   const showToast = (message: string, type: Toast['type'] = 'success') => {
@@ -297,6 +341,7 @@ export const WorkshopProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   return (
     <WorkshopContext.Provider
       value={{
+        syncStatus,
         parts,
         orders,
         movements,

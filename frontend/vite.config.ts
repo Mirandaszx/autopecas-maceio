@@ -8,4 +8,8 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  server: {
+    // API com SQLite (pasta backend/, `npm start`). Os testes usam outra porta para nunca tocar no banco real.
+    proxy: { '/api': `http://localhost:${process.env.API_PORTA ?? 3001}` },
+  },
 })

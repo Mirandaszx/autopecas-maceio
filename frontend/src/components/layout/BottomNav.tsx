@@ -3,6 +3,7 @@ import { Ellipsis } from 'lucide-react'
 import { useWorkshop } from '../../context/WorkshopContext'
 import { Dialog } from '../ui/Dialog'
 import { MOBILE_MORE_ITEMS, MOBILE_PRIMARY_ITEMS } from './navigation'
+import { SyncIndicator } from './SyncIndicator'
 
 /**
  * Navegação inferior abaixo de 720 px (padrão do RepHouse): quatro destinos fixos + "Mais".
@@ -40,6 +41,7 @@ export function BottomNav() {
             </button>
           </li>)}
         </ul>
+        <div className="more-sync"><SyncIndicator /></div>
       </div>}
     </Dialog>}
   </>

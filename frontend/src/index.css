@@ -163,3 +163,8 @@ body:has(.app-dialog[open]) { overflow: hidden; }
 
 /* <main> recebe foco quando o acionador de um diálogo some; sem contorno no container inteiro */
 .workmain:focus { outline: none; }
+
+/* Indicador de onde os dados são gravados (SQLite ou só navegador) */
+.sync-indicator { display: flex; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+.more-sync { border-top: 1px solid var(--rule); margin-top: 6px; padding: 10px 14px 4px; }
+.more-sync .sync-indicator { margin: 0; font-size: 13px; }

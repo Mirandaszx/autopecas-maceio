@@ -1,6 +1,7 @@
 import { MapPin } from 'lucide-react'
 import { useWorkshop } from '../../context/WorkshopContext'
 import { NAV_GROUPS } from './navigation'
+import { SyncIndicator } from './SyncIndicator'
 
 /** Lateral de 248 px (≥1024) e 208 px (720–1023). Abaixo de 720 px dá lugar à BottomNav. */
 export function Sidebar() {
@@ -18,7 +19,7 @@ export function Sidebar() {
           </button>)}
         </div>)}
       </nav>
-      <div className="nav-footer"><MapPin size={17} aria-hidden="true" /><div><strong>Oficina piloto</strong><span>Maceió, Alagoas</span></div></div>
+      <div className="nav-footer"><MapPin size={17} aria-hidden="true" /><div><strong>Oficina piloto</strong><span>Maceió, Alagoas</span><SyncIndicator /></div></div>
     </aside>
   )
 }

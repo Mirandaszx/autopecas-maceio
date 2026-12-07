@@ -10,5 +10,7 @@ export default defineConfig({
     command: 'npm run dev -- --port 5174 --strictPort',
     url: 'http://localhost:5174',
     reuseExistingServer: true,
+    // Porta sem API: os testes rodam no modo "só neste navegador"; testes/banco.spec.ts sobe a própria API.
+    env: { API_PORTA: '3101' },
   },
 })
