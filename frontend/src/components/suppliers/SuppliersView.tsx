@@ -1,5 +1,7 @@
 import { Dialog } from '../ui/Dialog';
 import { ConfirmDialog } from '../ui/ConfirmDialog';
+import { FieldError } from '../ui/FieldError';
+import { fieldErrorProps } from '../../lib/fieldErrors';
 import React, { useState } from 'react';
 import { useWorkshop } from '../../context/WorkshopContext';
 import type { Supplier } from '../../types';
@@ -14,6 +16,7 @@ export const SuppliersView: React.FC = () => {
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [name, setName] = useState('');
+  const [nameError, setNameError] = useState<string>();
   const [cnpj, setCnpj] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
@@ -25,7 +28,11 @@ export const SuppliersView: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!name.trim()) return;
+    if (!name.trim()) {
+      setNameError('Informe o nome do fornecedor.');
+      document.getElementById('SuppliersView-name')?.focus();
+      return;
+    }
 
     addSupplier({
       name: name.trim(),
@@ -148,7 +155,7 @@ export const SuppliersView: React.FC = () => {
               </button>
             </div>
 
-            <form onSubmit={handleSubmit} className="p-5 space-y-4">
+            <form noValidate onSubmit={handleSubmit} className="p-5 space-y-4">
               <div>
                 <label htmlFor="SuppliersView-name" className="block text-xs font-semibold text-ink mb-1">Razão Social / Nome *</label>
                 <input id="SuppliersView-name"
@@ -156,9 +163,11 @@ export const SuppliersView: React.FC = () => {
                   required
                   placeholder="Ex: Distribuidora Alagoas de Peças"
                   value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  onChange={(e) => { setName(e.target.value); setNameError(undefined); }}
+                  {...fieldErrorProps('SuppliersView-name-error', nameError)}
                   className="w-full bg-raised border border-line rounded-xl px-3 py-2 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-accent"
                 />
+                <FieldError id="SuppliersView-name-error" message={nameError} />
               </div>
 
               <div className="grid grid-cols-2 gap-3">

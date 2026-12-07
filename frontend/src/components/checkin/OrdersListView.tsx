@@ -70,7 +70,7 @@ export const OrdersListView: React.FC = () => {
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors ${
                 statusFilter === st
                   ? 'bg-accent text-on-accent font-bold'
-                  : 'bg-surface text-muted border border-line hover:text-on-accent'
+                  : 'bg-surface text-muted border border-line hover:text-ink'
               }`}
             >
               {st === 'TODOS'

@@ -27,7 +27,7 @@ export function useDialogMotion() {
     if (!element || element.open || pending.current) return
     // Em StrictMode o efeito roda duas vezes: guarda o primeiro acionador, não o próprio diálogo.
     const active = document.activeElement
-    if (active instanceof HTMLElement && !element.contains(active)) opener.current = active
+    if (active instanceof HTMLElement && active !== document.body && !element.contains(active)) opener.current = active
     element.dataset.motionInstant = String(!allowsSurfaceMotion(element))
     element.showModal()
   }, [])
@@ -81,6 +81,17 @@ export function useDialogMotion() {
     return promise
   }, [])
 
+  /**
+   * Depois que o diálogo sai da tela sem passar por `close` (ex.: salvar desmonta o componente),
+   * o navegador deixa o foco no <body>. Devolve ao acionador ou, se ele sumiu, ao <main>.
+   */
+  const restoreFocus = useCallback(() => {
+    const active = document.activeElement
+    if (active && active !== document.body) return
+    const target = opener.current?.isConnected ? opener.current : document.querySelector<HTMLElement>('.app-root main')
+    target?.focus({ preventScroll: true })
+  }, [])
+
   const isClosing = useCallback(() => pending.current !== null, [])
-  return { dialog, open, close, isClosing }
+  return { dialog, open, close, isClosing, restoreFocus }
 }

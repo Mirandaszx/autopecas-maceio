@@ -160,3 +160,6 @@ body:has(.app-dialog[open]) { overflow: hidden; }
 .empty-state p { font-size: 15px; font-weight: 600; }
 .empty-state small { color: var(--muted); font-size: 14px; }
 .empty-state > :is(button, a) { margin-top: 10px; }
+
+/* <main> recebe foco quando o acionador de um diálogo some; sem contorno no container inteiro */
+.workmain:focus { outline: none; }

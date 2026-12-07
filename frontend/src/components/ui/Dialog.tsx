@@ -18,7 +18,7 @@ type DialogProps = {
  * Clique fora não fecha. O conteúdo desenha o próprio cartão e cabeçalho.
  */
 export function Dialog({ title, onClose, size = 'md', role, initialFocus, children }: DialogProps) {
-  const { dialog, open, close } = useDialogMotion()
+  const { dialog, open, close, restoreFocus } = useDialogMotion()
   const onCloseRef = useRef(onClose)
   useEffect(() => { onCloseRef.current = onClose })
 
@@ -26,8 +26,8 @@ export function Dialog({ title, onClose, size = 'md', role, initialFocus, childr
     const element = dialog.current!
     open()
     initialFocus?.current?.focus()
-    return () => element.close()
-  }, [dialog, open, initialFocus])
+    return () => { element.close(); restoreFocus() }
+  }, [dialog, open, initialFocus, restoreFocus])
 
   const requestClose = useCallback(() => close(() => onCloseRef.current()), [close])
 

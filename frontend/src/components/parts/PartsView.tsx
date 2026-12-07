@@ -219,7 +219,7 @@ export const PartsView: React.FC = () => {
               <button
                 onClick={() => setViewMode('table')}
                 className={`p-1.5 rounded-lg transition-colors ${
-                  viewMode === 'table' ? 'bg-accent text-on-accent font-bold' : 'text-muted hover:text-on-accent'
+                  viewMode === 'table' ? 'bg-accent text-on-accent font-bold' : 'text-muted hover:text-ink'
                 }`}
                 aria-pressed={viewMode === 'table'} title="Visualização em tabela"
               >
@@ -228,7 +228,7 @@ export const PartsView: React.FC = () => {
               <button
                 onClick={() => setViewMode('cards')}
                 className={`p-1.5 rounded-lg transition-colors ${
-                  viewMode === 'cards' ? 'bg-accent text-on-accent font-bold' : 'text-muted hover:text-on-accent'
+                  viewMode === 'cards' ? 'bg-accent text-on-accent font-bold' : 'text-muted hover:text-ink'
                 }`}
                 aria-pressed={viewMode === 'cards'} title="Visualização em cartões"
               >

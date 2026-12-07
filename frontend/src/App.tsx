@@ -20,7 +20,7 @@ const MainContent: React.FC = () => {
   useEffect(() => { window.scrollTo(0, 0); }, [activeTab]);
 
   return (
-    <main className="workmain">
+    <main className="workmain" tabIndex={-1}>
       {activeTab === 'dashboard' && <DashboardView />}
       {activeTab === 'parts' && <PartsView />}
       {activeTab === 'checkin-new' && <CheckInFormView />}

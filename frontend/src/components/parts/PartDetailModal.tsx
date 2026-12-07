@@ -55,7 +55,7 @@ export const PartDetailModal: React.FC<PartDetailModalProps> = ({
         {/* Conteúdo */}
         <div className="p-6 space-y-6 max-h-[75vh] overflow-y-auto">
           {/* Card de Localização na Oficina */}
-          <div className="p-4 rounded-2xl bg-gradient-to-r from-accent-ink/30 via-raised/80 to-surface border border-accent-ink/30 flex items-center justify-between">
+          <div className="p-4 rounded-2xl bg-accent-soft border border-accent-ink/30 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="p-3 rounded-xl bg-accent-soft text-accent-ink border border-accent-ink/40">
                 <MapPin className="w-6 h-6" />
