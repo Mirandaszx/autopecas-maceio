@@ -13,7 +13,7 @@ export const ExtensionProjectView: React.FC = () => {
   const teamMembers = [
     {
       name: 'Mateus',
-      role: 'Apresentação & Encerramento',
+      role: 'Arquitetura, banco de dados e engenharia de software',
       speech:
         'Visão estratégica do projeto de extensão: levar modernização, controle de suprimentos e tecnologia acessível para oficinas mecânicas de Maceió.'
     },
